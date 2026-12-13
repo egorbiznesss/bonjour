@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Кофейня Бонжур — кофе, десерты, кухня</title>
+<meta name="description" content="Кофейня Бонжур — авторский кофе, чаи, лимонады, bubble tea, десерты, пицца и кухня.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cocoa:#4a2c1a; --cocoa-2:#6b4226; --cocoa-3:#8b5e3c;
+  --gold:#c9a227; --gold-lt:#e3c766; --rose:#b5654a;
+  --cream:#f7efe2; --cream-2:#efe2cd; --paper:#fffbf4;
+  --ink:#3a2416; --ink-2:#7d6248; --line:rgba(107,66,38,.16);
+  --card:#fffdf8; --nav:rgba(247,239,226,.93);
+  --sh:0 12px 34px rgba(74,44,26,.12); --sh-h:0 22px 56px rgba(139,94,60,.26);
+  --tr:.42s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="evening"]{
+  --cream:#1c1310; --cream-2:#251a14; --paper:#2a1d16;
+  --ink:#f3e5d2; --ink-2:#c2a68a; --line:rgba(227,199,102,.16);
+  --card:#2a1d16; --nav:rgba(28,19,16,.94);
+  --cocoa:#e3c766; --cocoa-2:#c9a227; --gold:#e3c766;
+  --sh:0 12px 34px rgba(0,0,0,.5); --sh-h:0 22px 56px rgba(201,162,39,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Montserrat',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden;transition:background var(--tr),color var(--tr)}
+body.lock{overflow:hidden}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:700;line-height:1.15}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font-family:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--cocoa-3);color:#fff}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:var(--cream-2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--cocoa-3),var(--cocoa));border-radius:9px;border:2px solid var(--cream-2)}
+*{scrollbar-width:thin;scrollbar-color:var(--cocoa-3) var(--cream-2)}
+
+/* ФОН */
+#bg{position:fixed;inset:0;z-index:-3;background:
+ radial-gradient(circle at 12% 14%,rgba(201,162,39,.16),transparent 46%),
+ radial-gradient(circle at 88% 22%,rgba(181,101,74,.14),transparent 48%),
+ radial-gradient(circle at 70% 88%,rgba(139,94,60,.16),transparent 52%),
+ linear-gradient(170deg,var(--cream) 0%,var(--cream-2) 100%);transition:background 1s ease}
+#bgPattern{position:fixed;inset:0;z-index:-2;opacity:.5;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%238b5e3c' stroke-opacity='.13' stroke-width='1.1'%3E%3Cpath d='M45 12c8 6 8 18 0 24-8-6-8-18 0-24z'/%3E%3Ccircle cx='45' cy='45' r='3'/%3E%3Cpath d='M12 45c6-8 18-8 24 0-6 8-18 8-24 0z'/%3E%3Cpath d='M54 45c6-8 18-8 24 0-6 8-18 8-24 0z'/%3E%3Cpath d='M45 54c8 6 8 18 0 24-8-6-8-18 0-24z'/%3E%3C/g%3E%3C/svg%3E")}
+#beans{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.045;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ===== ИНТРО: логотип СТРОГО по центру ===== */
+#intro{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#f7efe2,#efe2cd);transition:opacity .9s ease,visibility .9s}
+#intro.gone{opacity:0;visibility:hidden}
+.iw{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(330px,74vw)}
+.iw .lg{width:100%;opacity:0;transform:scale(.92);animation:iLogo 1.2s cubic-bezier(.2,.8,.3,1) .25s forwards}
+.iw .lg svg{display:block;width:100%;height:auto}
+@keyframes iLogo{to{opacity:1;transform:none}}
+.iw .txt{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:100vw;max-width:520px;text-align:center;padding:0 16px}
+.iw .l1{font-family:'Great Vibes',cursive;font-size:clamp(1.5rem,5vw,2.4rem);color:var(--cocoa-2);margin-top:14px;opacity:0;transform:translateY(14px);animation:iUp .8s ease 1.5s forwards}
+.iw .l2{font-size:clamp(.72rem,2.4vw,.95rem);letter-spacing:3.4px;text-transform:uppercase;color:var(--ink-2);margin-top:6px;opacity:0;transform:translateY(14px);animation:iUp .8s ease 2.05s forwards}
+@keyframes iUp{to{opacity:1;transform:none}}
+.iw .steam{display:flex;gap:9px;justify-content:center;margin-top:16px}
+.iw .steam i{width:4px;height:24px;border-radius:3px;background:linear-gradient(var(--cocoa-3),transparent);opacity:0;animation:steam 2.2s ease-in-out infinite}
+.iw .steam i:nth-child(2){animation-delay:.35s}.iw .steam i:nth-child(3){animation-delay:.7s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px) scaleY(.6)}45%{opacity:.7}100%{opacity:0;transform:translateY(-16px) scaleY(1.2)}}
+#skip{position:absolute;right:20px;bottom:20px;padding:10px 22px;border-radius:40px;border:1px solid var(--line);background:rgba(255,255,255,.65);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:var(--tr)}
+#skip:hover{background:var(--cocoa);color:#fff;border-color:var(--cocoa)}
+
+/* ЛОГО В УГЛУ */
+#corner{position:fixed;left:16px;bottom:16px;z-index:880;width:92px;cursor:pointer;transition:var(--tr);filter:drop-shadow(0 10px 24px rgba(74,44,26,.28));opacity:0;animation:iUp .7s ease .4s forwards}
+#corner:hover{transform:translateY(-5px) scale(1.05)}
+#corner svg{display:block;width:100%;height:auto}
+
+/* ШАПКА */
+header{position:fixed;top:0;left:0;width:100%;z-index:900;background:var(--nav);backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--line);transition:var(--tr)}
+header.small{box-shadow:0 8px 28px rgba(74,44,26,.14)}
+.nav{max-width:1340px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:14px}
+header.small .nav{padding:8px 22px}
+.brand{display:flex;align-items:center;gap:11px;cursor:pointer;transition:var(--tr)}
+.brand:hover{transform:scale(1.03)}
+.brand .bl{width:44px;flex-shrink:0}
+.brand .bl svg{display:block;width:100%;height:auto}
+.brand .bt{line-height:1}
+.brand .bt b{display:block;font-family:'Great Vibes',cursive;font-size:26px;color:var(--cocoa);font-weight:400}
+.brand .bt span{display:block;font-size:8.5px;letter-spacing:3.4px;text-transform:uppercase;color:var(--ink-2);margin-top:1px}
+.links{display:flex;gap:22px;list-style:none;margin-left:auto}
+.links a{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;position:relative;padding:4px 0;transition:color var(--tr)}
+.links a::after{content:'';position:absolute;left:0;bottom:-3px;height:2px;width:0;background:linear-gradient(90deg,var(--cocoa-3),var(--gold));transition:width var(--tr)}
+.links a:hover,.links a.on{color:var(--cocoa-3)}
+.links a:hover::after,.links a.on::after{width:100%}
+.nbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;cursor:pointer;display:grid;place-items:center;transition:var(--tr);position:relative;flex-shrink:0}
+.nbtn:hover{background:var(--cocoa);color:#fff;border-color:var(--cocoa);transform:translateY(-2px)}
+#nCount{position:absolute;top:-5px;right:-5px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:var(--rose);color:#fff;font-size:11px;font-weight:800;line-height:21px;text-align:center;display:none}
+#nCount.show{display:block;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.burger{display:none;flex-direction:column;gap:5px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;align-items:center;justify-content:center;flex-shrink:0}
+.burger i{width:19px;height:2px;background:var(--ink);border-radius:2px;transition:var(--tr)}
+.burger.on i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.on i:nth-child(2){opacity:0}
+.burger.on i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* СТРАНИЦЫ */
+.page{display:none;min-height:100vh}
+.page.on{display:block;animation:pgIn .5s ease}
+@keyframes pgIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.wrap{max-width:1340px;margin:0 auto;padding:0 22px}
+.sec{padding:116px 0 86px}
+.head{text-align:center;margin-bottom:42px}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px;color:var(--cocoa-3)}
+.orn i{display:block;width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--cocoa-3))}
+.orn i:last-child{background:linear-gradient(90deg,var(--cocoa-3),transparent)}
+.orn span{font-size:15px}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:3.6px;text-transform:uppercase;color:var(--cocoa-3);margin-bottom:10px}
+.h2{font-size:clamp(2rem,5vw,3.3rem);margin-bottom:10px}
+.h2 em{font-family:'Great Vibes',cursive;font-style:normal;color:var(--cocoa-3);font-size:1.18em}
+.sub{font-family:'Cormorant Garamond',serif;font-size:clamp(1.02rem,2.3vw,1.28rem);color:var(--ink-2);max-width:660px;margin:0 auto;font-style:italic}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:118px 22px 66px}
+.hero .hlogo{width:min(320px,70vw);margin:0 auto 22px;filter:drop-shadow(0 16px 40px rgba(74,44,26,.24));animation:iLogo 1.1s cubic-bezier(.2,.8,.3,1) .2s backwards}
+.hero .hlogo svg{display:block;width:100%;height:auto}
+.hero h1{font-size:clamp(2.2rem,7vw,4.4rem);margin-bottom:12px}
+.hero h1 em{font-family:'Great Vibes',cursive;font-style:normal;color:var(--cocoa-3);display:block;font-size:1.15em;line-height:1}
+.hero p{font-size:clamp(.98rem,2.3vw,1.14rem);color:var(--ink-2);max-width:600px;margin:0 auto 30px}
+.hbtns{display:flex;gap:13px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 32px;border-radius:50px;font-size:12px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase;cursor:pointer;border:2px solid var(--cocoa);background:linear-gradient(135deg,var(--cocoa-2),var(--cocoa));color:#fdf6ea;transition:var(--tr);position:relative;overflow:hidden}
+[data-theme="evening"] .btn{color:#221709}
+.btn::before{content:'';position:absolute;top:0;left:-120%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .7s ease}
+.btn:hover::before{left:130%}
+.btn:hover{transform:translateY(-3px);box-shadow:var(--sh-h)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cocoa-3);color:var(--cocoa-3)}
+.btn.sm{padding:11px 21px;font-size:11px}
+.btn.wide{width:100%}
+.strip{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.chip{padding:9px 17px;border-radius:30px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink-2);box-shadow:var(--sh);display:flex;align-items:center;gap:7px}
+
+/* ФИЧИ */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:20px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 22px;text-align:center;box-shadow:var(--sh);transition:var(--tr)}
+.feat:hover{transform:translateY(-8px);border-color:var(--cocoa-3);box-shadow:var(--sh-h)}
+.feat .ic{font-size:36px;margin-bottom:11px;display:block}
+.feat h4{font-size:1.3rem;margin-bottom:6px;color:var(--cocoa-3)}
+.feat p{font-size:.85rem;color:var(--ink-2)}
+
+/* О НАС */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.about-art{position:relative;height:440px}
+.about-art .fr{position:absolute;border-radius:20px;overflow:hidden;border:5px solid var(--card);box-shadow:var(--sh);background:linear-gradient(135deg,var(--cocoa-3),var(--cocoa))}
+.about-art .f1{top:0;left:0;width:74%;height:70%}
+.about-art .f2{bottom:0;right:0;width:60%;height:56%;border-color:var(--gold)}
+.about-art .fr img{width:100%;height:100%;object-fit:cover}
+.about-art .seal{position:absolute;top:46%;left:52%;transform:translate(-50%,-50%);width:124px;height:124px;border-radius:50%;background:linear-gradient(135deg,var(--cocoa-2),var(--cocoa));color:#fdf6ea;display:grid;place-items:center;text-align:center;box-shadow:0 16px 40px rgba(74,44,26,.4);border:4px solid var(--card);z-index:3}
+[data-theme="evening"] .about-art .seal{color:#221709}
+.about-art .seal b{font-family:'Great Vibes',cursive;font-size:30px;line-height:1;display:block}
+.about-art .seal span{font-size:8.5px;letter-spacing:2px;text-transform:uppercase;display:block;margin-top:3px}
+.about-txt h3{font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:16px}
+.about-txt h3 em{font-family:'Great Vibes',cursive;font-style:normal;color:var(--cocoa-3)}
+.about-txt p{font-size:.95rem;color:var(--ink-2);margin-bottom:14px}
+.about-list{list-style:none;margin-top:20px;display:grid;gap:11px}
+.about-list li{display:flex;gap:12px;align-items:flex-start;font-size:.9rem;color:var(--ink-2);padding:12px 15px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:var(--tr)}
+.about-list li:hover{transform:translateX(5px);border-color:var(--cocoa-3)}
+.about-list li b{color:var(--cocoa-3);font-size:17px;line-height:1.2}
+
+/* МЕНЮ */
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.tab{padding:12px 22px;border-radius:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:12px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;cursor:pointer;transition:var(--tr);box-shadow:var(--sh)}
+.tab:hover{transform:translateY(-3px);border-color:var(--cocoa-3)}
+.tab.on{background:linear-gradient(135deg,var(--cocoa-2),var(--cocoa));color:#fdf6ea;border-color:transparent;box-shadow:var(--sh-h)}
+[data-theme="evening"] .tab.on{color:#221709}
+.subtabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.stab{padding:8px 16px;border-radius:30px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:11.5px;font-weight:700;cursor:pointer;transition:var(--tr)}
+.stab:hover{color:var(--cocoa-3);border-color:var(--cocoa-3)}
+.stab.on{background:var(--cocoa-3);border-color:var(--cocoa-3);color:#fff}
+.cat{display:none}.cat.on{display:block;animation:pgIn .4s ease}
+.sc{display:none}.sc.on{display:block;animation:pgIn .35s ease}
+.cat-h{font-family:'Cormorant Garamond',serif;font-size:1.85rem;color:var(--cocoa-3);margin:0 0 20px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;margin-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;transition:var(--tr);opacity:0;transform:translateY(18px);animation:cIn .5s forwards}
+@keyframes cIn{to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-8px);box-shadow:var(--sh-h);border-color:var(--cocoa-3)}
+.pic{position:relative;height:178px;overflow:hidden;background:var(--cream-2)}
+.pic .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease,transform .8s ease}
+.pic .ph.ok{opacity:1}
+.card:hover .pic .ph.ok{transform:scale(1.07)}
+.pic::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(58,36,22,.22));pointer-events:none}
+.bdg{position:absolute;top:10px;left:10px;z-index:3;padding:5px 11px;border-radius:20px;background:rgba(74,44,26,.78);backdrop-filter:blur(5px);color:#f7efe2;font-size:9.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+.body{padding:16px 17px 17px;display:flex;flex-direction:column;flex:1;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.nm{font-family:'Cormorant Garamond',serif;font-size:1.24rem;font-weight:700;line-height:1.22}
+.pr{font-family:'Cormorant Garamond',serif;font-size:1.24rem;font-weight:700;color:var(--cocoa-3);white-space:nowrap}
+.ds{font-size:.79rem;color:var(--ink-2);line-height:1.5;flex:1}
+.mt{font-size:.68rem;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--cocoa-3);opacity:.85}
+.add{margin-top:3px;width:100%;padding:10px;border-radius:12px;border:1px solid var(--cocoa-3);background:transparent;color:var(--cocoa-3);font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;cursor:pointer;transition:var(--tr)}
+.add:hover{background:linear-gradient(135deg,var(--cocoa-2),var(--cocoa));color:#fdf6ea;border-color:transparent;transform:translateY(-2px)}
+.add.in{background:linear-gradient(135deg,#5c8a4a,#3d6130);border-color:transparent;color:#fff}
+.add.ask{border-color:var(--line);color:var(--ink-2);cursor:default}
+.add.ask:hover{transform:none;background:transparent;color:var(--ink-2)}
+.note-bar{max-width:760px;margin:0 auto 26px;padding:14px 18px;background:var(--card);border:1px dashed var(--cocoa-3);border-radius:16px;font-size:.84rem;color:var(--ink-2);text-align:center}
+
+/* ===== ПАНЕЛЬ ЗАМЕТОК (ИСПРАВЛЕНО) ===== */
+#ov{position:fixed;inset:0;background:rgba(30,18,10,.6);backdrop-filter:blur(4px);z-index:950;opacity:0;visibility:hidden;transition:var(--tr)}
+#ov.on{opacity:1;visibility:visible}
+#notesPanel{position:fixed;top:0;right:0;width:min(440px,100%);height:100dvh;background:var(--cream);border-left:1px solid var(--line);z-index:960;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .45s cubic-bezier(.4,0,.2,1);box-shadow:-20px 0 60px rgba(0,0,0,.3);visibility:hidden}
+#notesPanel.on{transform:none;visibility:visible}
+.ntop{padding:19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.ntop h3{font-size:1.5rem;color:var(--cocoa-3)}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px;transition:var(--tr);flex-shrink:0}
+.x:hover{background:var(--rose);color:#fff;border-color:transparent;transform:rotate(90deg)}
+.nlist{flex:1;overflow-y:auto;padding:15px 19px;display:flex;flex-direction:column;gap:11px}
+.ni{display:flex;gap:11px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.ni .th{width:52px;height:52px;border-radius:11px;overflow:hidden;flex-shrink:0;position:relative;background:var(--cream-2)}
+.ni .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ni-i{flex:1;min-width:0}
+.ni-n{font-size:.84rem;font-weight:700;line-height:1.25;margin-bottom:2px}
+.ni-p{font-size:.79rem;color:var(--cocoa-3);font-weight:800}
+.qty{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.q{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--cream);color:var(--ink);cursor:pointer;font-size:14px;font-weight:800;line-height:1;transition:var(--tr)}
+.q:hover{background:var(--cocoa-3);color:#fff;border-color:transparent}
+.qn{min-width:19px;text-align:center;font-weight:800;font-size:.87rem}
+.nempty{text-align:center;padding:52px 18px;color:var(--ink-2);margin:auto}
+.nempty .e{font-size:50px;margin-bottom:12px;opacity:.45}
+.nbot{padding:17px 19px;border-top:1px solid var(--line);background:var(--card);flex-shrink:0}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:11px}
+.total b{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--cocoa-3)}
+.nbot textarea{width:100%;min-height:62px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font-size:.84rem;resize:vertical;margin-bottom:11px}
+.nbot textarea:focus{outline:none;border-color:var(--cocoa-3)}
+.clr{width:100%;margin-top:8px;padding:9px;border-radius:11px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:var(--tr)}
+.clr:hover{border-color:var(--rose);color:var(--rose)}
+
+/* СТРАНИЦА ЗАМЕТОК */
+.panel{max-width:840px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(21px,4vw,40px);box-shadow:var(--sh)}
+.olist{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.orow{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--cream);border:1px solid var(--line);border-radius:14px}
+.orow .th{width:46px;height:46px;border-radius:10px;overflow:hidden;flex-shrink:0;position:relative;background:var(--cream-2)}
+.orow .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.orow .on2{flex:1;font-weight:700;font-size:.9rem;line-height:1.3}
+.orow .oq{font-size:.78rem;color:var(--ink-2);white-space:nowrap}
+.orow .os{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--cocoa-3);white-space:nowrap}
+.osum{display:flex;justify-content:space-between;align-items:center;padding:17px 20px;border-radius:16px;background:linear-gradient(135deg,rgba(139,94,60,.12),rgba(201,162,39,.08));border:1px dashed var(--cocoa-3);margin-bottom:22px}
+.osum span{font-weight:700;color:var(--ink-2)}
+.osum b{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,5.5vw,2.5rem);color:var(--cocoa-3)}
+.sendgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin-bottom:8px}
+.pbtn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:12px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:none;color:#fff;transition:var(--tr)}
+.pbtn:hover{transform:translateY(-3px);box-shadow:var(--sh-h)}
+.pbtn.cp{background:linear-gradient(135deg,var(--cocoa-2),var(--cocoa))}
+.pbtn.wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+.pbtn.tg{background:linear-gradient(135deg,#2aabee,#229ed9)}
+.pbtn.vk{background:linear-gradient(135deg,#4c75a3,#3b5f85)}
+.bigtxt{width:100%;min-height:120px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font-size:.9rem;resize:vertical;margin-bottom:14px}
+.bigtxt:focus{outline:none;border-color:var(--cocoa-3);box-shadow:0 0 0 3px rgba(139,94,60,.13)}
+.lbl{display:block;font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--cocoa-3);margin-bottom:7px}
+.empty-o{text-align:center;padding:38px 10px}
+.empty-o .e{font-size:58px;margin-bottom:14px;opacity:.45}
+.empty-o h3{font-size:1.7rem;color:var(--cocoa-3);margin-bottom:9px}
+.empty-o p{color:var(--ink-2);margin-bottom:20px}
+.saved{font-size:.78rem;color:var(--ink-2);text-align:center;margin-top:10px}
+
+/* ПОДДЕРЖКА */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:20px;margin-bottom:28px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 22px;text-align:center;box-shadow:var(--sh);transition:var(--tr)}
+.cc:hover{transform:translateY(-8px);border-color:var(--cocoa-3);box-shadow:var(--sh-h)}
+.cc .i2{font-size:38px;margin-bottom:11px;display:block}
+.cc h3{font-size:1.4rem;color:var(--cocoa-3);margin-bottom:9px}
+.cc p{font-size:.86rem;color:var(--ink-2);margin-bottom:11px}
+.lnk{display:inline-flex;align-items:center;gap:7px;color:var(--cocoa-3);font-size:11.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;transition:gap var(--tr)}
+.lnk:hover{gap:13px}
+.socs{display:flex;justify-content:center;gap:11px;margin-top:11px}
+.soc{width:45px;height:45px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:12.5px;transition:var(--tr)}
+.soc:hover{transform:translateY(-5px) scale(1.08)}
+.soc.vk{background:linear-gradient(135deg,#4c75a3,#3b5f85)}
+.soc.wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+.soc.tg{background:linear-gradient(135deg,#2aabee,#229ed9)}
+.soc.ig{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#bc1888)}
+.faq{max-width:840px;margin:0 auto;display:grid;gap:11px}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:var(--tr)}
+.qa:hover{border-color:var(--cocoa-3)}
+.qa button{width:100%;padding:16px 19px;background:transparent;border:none;color:var(--ink);font-size:.95rem;font-weight:700;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qa button i{font-style:normal;color:var(--cocoa-3);font-size:19px;transition:transform var(--tr);flex-shrink:0}
+.qa.open button i{transform:rotate(45deg)}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.qa .ans p{padding:0 19px 17px;font-size:.87rem;color:var(--ink-2)}
+.demo-note{max-width:840px;margin:26px auto 0;padding:15px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(201,162,39,.14),rgba(181,101,74,.09));border:1px dashed var(--gold);font-size:.83rem;color:var(--ink-2);text-align:center}
+
+/* ФУТЕР */
+footer{background:var(--paper);border-top:1px solid var(--line);padding:48px 22px 24px;margin-top:36px}
+.fin{max-width:1340px;margin:0 auto;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:34px;margin-bottom:28px}
+.fb{display:flex;gap:15px;align-items:flex-start}
+.fb .fl{width:88px;flex-shrink:0}
+.fb .fl svg{display:block;width:100%;height:auto}
+.fb p{font-size:.84rem;color:var(--ink-2);max-width:320px;margin:7px 0 13px}
+.fcol h4{font-size:11px;letter-spacing:2.1px;text-transform:uppercase;color:var(--cocoa-3);margin-bottom:13px;font-family:'Montserrat',sans-serif;font-weight:800}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.fcol a,.fcol li{font-size:.84rem;color:var(--ink-2);cursor:pointer;transition:var(--tr)}
+.fcol a:hover{color:var(--cocoa-3);padding-left:5px}
+.fbot{max-width:1340px;margin:0 auto;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:13px;flex-wrap:wrap;font-size:.76rem;color:var(--ink-2)}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,150%);z-index:1200;padding:13px 25px;border-radius:50px;background:linear-gradient(135deg,var(--cocoa-2),var(--cocoa));color:#fdf6ea;font-size:12.5px;font-weight:800;box-shadow:0 16px 40px rgba(0,0,0,.32);transition:transform .45s cubic-bezier(.2,1.4,.4,1);max-width:90vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.vis{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .links{position:fixed;top:0;right:0;width:min(300px,82%);height:100dvh;background:var(--cream);border-left:1px solid var(--line);flex-direction:column;justify-content:center;align-items:center;gap:24px;transform:translateX(105%);transition:transform .45s cubic-bezier(.4,0,.2,1);z-index:940;box-shadow:-20px 0 60px rgba(0,0,0,.3);visibility:hidden}
+  .links.on{transform:none;visibility:visible}
+  .links a{font-size:15px}
+  .burger{display:flex}
+  .about{grid-template-columns:1fr;gap:30px}
+  .about-art{height:360px}
+  .fin{grid-template-columns:1fr;gap:24px}
+  #corner{width:66px;left:11px;bottom:11px}
+}
+@media(max-width:620px){
+  .sec{padding:94px 0 62px}
+  .grid{grid-template-columns:1fr}
+  .nav{padding:10px 14px;gap:8px}
+  .brand .bl{width:36px}
+  .brand .bt b{font-size:21px}
+  .wrap{padding:0 14px}
+  .hero{padding:100px 14px 56px}
+  .nbtn{width:38px;height:38px;font-size:15px}
+  .fb{flex-direction:column}
+  .about-art{height:300px}
+  .about-art .seal{width:96px;height:96px}
+  .about-art .seal b{font-size:23px}
+  .iw{width:min(260px,66vw)}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body class="lock">
+
+<div id="bg"></div><div id="bgPattern"></div><canvas id="beans"></canvas><div id="grain"></div>
+
+<!-- ИНТРО -->
+<div id="intro">
+  <div class="iw">
+    <div class="lg" id="iLogo"></div>
+    <div class="txt">
+      <div class="l1">Добро пожаловать в Бонжур</div>
+      <div class="l2">Кофе · Десерты · Уют</div>
+      <div class="steam"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <button id="skip">Пропустить</button>
+</div>
+
+<div id="corner" title="Кофейня Бонжур" onclick="go('home')"></div>
+
+<header id="hdr">
+  <div class="nav">
+    <div class="brand" onclick="go('home')">
+      <span class="bl" id="navLogo"></span>
+      <span class="bt"><b>Бонжур</b><span>кофейня</span></span>
+    </div>
+    <ul class="links" id="links">
+      <li><a data-p="home" class="on" onclick="go('home')">Главная</a></li>
+      <li><a data-p="menu" onclick="go('menu')">Меню</a></li>
+      <li><a data-p="about" onclick="go('about')">О нас</a></li>
+      <li><a data-p="notes" onclick="go('notes')">Заметки</a></li>
+      <li><a data-p="support" onclick="go('support')">Поддержка</a></li>
+    </ul>
+    <button class="nbtn" id="themeBtn" title="День / Вечер">🌙</button>
+    <button class="nbtn" id="nBtn" title="Мои заметки">📝<span id="nCount">0</span></button>
+    <button class="burger" id="burger"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<!-- ГЛАВНАЯ -->
+<main id="home" class="page on">
+  <section class="hero">
+    <div class="hlogo" id="heroLogo"></div>
+    <span class="tag">Кофейня · с любовью к деталям</span>
+    <h1>Утро начинается с <em>Бонжур</em></h1>
+    <p>Авторский кофе на свежеобжаренном зерне, домашние десерты, ароматные чаи и лимонады. Место, где хочется задержаться.</p>
+    <div class="hbtns">
+      <button class="btn" onclick="go('menu')">Смотреть меню</button>
+      <button class="btn ghost" onclick="go('about')">О кофейне</button>
+    </div>
+    <div class="strip">
+      <span class="chip">☕ 23 вида кофе</span>
+      <span class="chip">🍵 15 чаёв</span>
+      <span class="chip">🍕 24 пиццы</span>
+      <span class="chip">🧋 Bubble tea и тапиока</span>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:6px">
+    <div class="wrap">
+      <div class="head rv">
+        <div class="orn"><i></i><span>❦</span><i></i></div>
+        <span class="tag">Почему Бонжур</span>
+        <h2 class="h2">Маленькие <em>радости</em> каждый день</h2>
+        <p class="sub">Мы делаем кофе так, как делали бы для себя — внимательно и без спешки</p>
+      </div>
+      <div class="feats">
+        <div class="feat rv"><span class="ic">☕</span><h4>Свежая обжарка</h4><p>Зерно обжариваем малыми партиями, чтобы вкус был ярким</p></div>
+        <div class="feat rv"><span class="ic">🍰</span><h4>Свои десерты</h4><p>Чизкейки, эклеры, донаты — готовим каждое утро</p></div>
+        <div class="feat rv"><span class="ic">🧋</span><h4>Bubble tea</h4><p>Тапиока, сырная шапка, анчан и матча — как в Азии</p></div>
+        <div class="feat rv"><span class="ic">🍕</span><h4>Полная кухня</h4><p>Пицца, салаты, горячее — можно и пообедать</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- МЕНЮ -->
+<main id="menu" class="page">
+  <section class="sec">
+    <div class="wrap">
+      <div class="head">
+        <div class="orn"><i></i><span>❦</span><i></i></div>
+        <span class="tag">Наше меню</span>
+        <h2 class="h2">Выбирайте <em>вкусное</em></h2>
+        <p class="sub">Отмечайте позиции кнопкой «В заметки» — список и сумма посчитаются сами</p>
+      </div>
+      <div class="note-bar">📝 «Заметки» — ваш личный список. Сохраняется в браузере, ничего не отправляется автоматически.</div>
+      <div class="tabs" id="tabs"></div>
+      <div id="cats"></div>
+    </div>
+  </section>
+</main>
+
+<!-- О НАС -->
+<main id="about" class="page">
+  <section class="sec">
+    <div class="wrap">
+      <div class="head">
+        <div class="orn"><i></i><span>❦</span><i></i></div>
+        <span class="tag">О кофейне</span>
+        <h2 class="h2">Немного <em>истории</em></h2>
+        <p class="sub">Bonjour — это «добрый день». Именно так мы встречаем каждого гостя</p>
+      </div>
+      <div class="about">
+        <div class="about-art rv">
+          <div class="fr f1"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=70" alt="Интерьер кофейни" loading="lazy" referrerpolicy="no-referrer" data-alt="https://images.pexels.com/photos/1307698/pexels-photo-1307698.jpeg?auto=compress&cs=tinysrgb&w=800" onerror="IMGFAIL(this)"></div>
+          <div class="fr f2"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=70" alt="Кофе" loading="lazy" referrerpolicy="no-referrer" data-alt="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=700" onerror="IMGFAIL(this)"></div>
+          <div class="seal"><div><b>Бонжур</b><span>кофейня</span></div></div>
+        </div>
+        <div class="about-txt rv">
+          <h3>Кофе как <em>повод</em> остаться</h3>
+          <p>«Бонжур» задумывалась как маленькая городская гостиная: место, куда заходят за чашкой кофе, а остаются на час — с книгой, ноутбуком или разговором.</p>
+          <p>Мы собрали меню так, чтобы каждому нашлось своё: от классического эспрессо до рафа с лавандой, от травяного чая до bubble tea с сырной шапкой. А если проголодались — есть пицца, салаты и горячее.</p>
+          <ul class="about-list">
+            <li><b>☕</b><span><strong>Кофе.</strong> Эспрессо, флэт уайт, раф с восемью сиропами, айс-латте и бамбл.</span></li>
+            <li><b>🍵</b><span><strong>Чаи.</strong> 15 позиций: от молочного улуна до «Волшебного чая» с кардамоном.</span></li>
+            <li><b>🍰</b><span><strong>Десерты.</strong> Чизкейки, эклеры, донаты, мороженое с наполнителями.</span></li>
+            <li><b>🍽</b><span><strong>Кухня.</strong> 24 вида пиццы, салаты, супы, гриль и фритюр.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ЗАМЕТКИ -->
+<main id="notes" class="page">
+  <section class="sec">
+    <div class="wrap">
+      <div class="head">
+        <div class="orn"><i></i><span>❦</span><i></i></div>
+        <span class="tag">Мои заметки</span>
+        <h2 class="h2">Ваш <em>список</em></h2>
+        <p class="sub">Здесь всё, что вы отметили в меню — с количеством и итоговой суммой</p>
+      </div>
+      <div class="panel">
+        <div id="nEmpty" class="empty-o">
+          <div class="e">📝</div>
+          <h3>Список пока пуст</h3>
+          <p>Откройте меню и отметьте напитки или блюда — они появятся здесь</p>
+          <button class="btn" onclick="go('menu')">Перейти в меню</button>
+        </div>
+        <div id="nFull" style="display:none">
+          <div class="olist" id="oList"></div>
+          <div class="osum"><span>Итого по списку</span><b id="oSum">0 ₽</b></div>
+          <label class="lbl">Личная заметка к списку</label>
+          <textarea class="bigtxt" id="oNote" placeholder="Например: латте без сахара, чизкейк с карамелью, столик у окна на 15:00..."></textarea>
+          <div class="sendgrid">
+            <button class="pbtn cp" id="copyList">📋 Скопировать список</button>
+            <a class="pbtn wa" id="waSend" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="pbtn tg" id="tgSend" target="_blank" rel="noopener">Telegram</a>
+            <a class="pbtn vk" id="vkSend" target="_blank" rel="noopener">ВКонтакте</a>
+          </div>
+          <button class="clr" id="clearAll">Очистить список</button>
+          <p class="saved">💾 Список и заметка сохраняются в этом браузере автоматически</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ПОДДЕРЖКА -->
+<main id="support" class="page">
+  <section class="sec">
+    <div class="wrap">
+      <div class="head">
+        <div class="orn"><i></i><span>❦</span><i></i></div>
+        <span class="tag">Поддержка</span>
+        <h2 class="h2">Мы <em>рядом</em></h2>
+        <p class="sub">Вопросы, бронь столика, отзывы — пишите любым удобным способом</p>
+      </div>
+      <div class="cgrid">
+        <div class="cc"><span class="i2">💬</span><h3>Мессенджеры</h3><p>Самый быстрый способ связи</p><div class="socs"><a class="soc wa" href="#" title="WhatsApp">WA</a><a class="soc tg" href="#" title="Telegram">TG</a><a class="soc vk" href="#" title="ВКонтакте">VK</a><a class="soc ig" href="#" title="Instagram">IG</a></div></div>
+        <div class="cc"><span class="i2">📞</span><h3>Телефон</h3><p>Бронь столиков и заказы навынос</p><span class="lnk">Уточняется →</span></div>
+        <div class="cc"><span class="i2">🕐</span><h3>Часы работы</h3><p>Ежедневно<br><b style="color:var(--cocoa-3)">08:00 – 22:00</b></p><span class="lnk">Без выходных</span></div>
+        <div class="cc"><span class="i2">📍</span><h3>Адрес</h3><p>Адрес кофейни будет добавлен после согласования</p><span class="lnk">Скоро на карте →</span></div>
+      </div>
+      <div class="head" style="margin:44px 0 22px">
+        <span class="tag">Частые вопросы</span>
+        <h2 class="h2" style="font-size:clamp(1.6rem,4vw,2.4rem)">Коротко о <em>важном</em></h2>
+      </div>
+      <div class="faq" id="faq">
+        <div class="qa"><button>Что такое «Заметки»? <i>+</i></button><div class="ans"><p>Это ваш личный список. Отмечайте напитки и блюда в меню — сайт посчитает количество и сумму. Список хранится только в вашем браузере и никуда не отправляется, пока вы сами не нажмёте кнопку отправки.</p></div></div>
+        <div class="qa"><button>Можно ли изменить напиток? <i>+</i></button><div class="ans"><p>Да. Есть растительное молоко (+100 ₽), мёд (+50 ₽), сиропы для рафа: ореховый, лавандовый, кокосовый, шоколадный, ванильный, малиновый, вишнёвый, карамельный. Напишите пожелание в заметке к списку.</p></div></div>
+        <div class="qa"><button>Почему у некоторых позиций нет цены? <i>+</i></button><div class="ans"><p>Часть коктейлей и лимонадов в исходном меню указана без стоимости. Такие позиции помечены «Цена по запросу» — стоимость уточнит бариста.</p></div></div>
+        <div class="qa"><button>Есть ли еда, кроме десертов? <i>+</i></button><div class="ans"><p>Да, полноценная кухня: 24 вида пиццы, салаты, супы, горячие блюда, гарниры и соусы. Всё в разделе «Меню» → «Кухня» и «Пицца».</p></div></div>
+        <div class="qa"><button>Как забронировать столик? <i>+</i></button><div class="ans"><p>Напишите нам в мессенджер или позвоните — контакты появятся в этом разделе после согласования с кофейней. Укажите дату, время и количество гостей.</p></div></div>
+      </div>
+      <div class="demo-note">☕ Демонстрационная версия. Меню и цены взяты из предоставленного файла. Телефон, адрес и ссылки на соцсети добавим после согласования.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="fin">
+    <div class="fb">
+      <div class="fl" id="footLogo"></div>
+      <div>
+        <div class="brand" onclick="go('home')" style="cursor:pointer"><span class="bt"><b style="font-size:28px">Бонжур</b><span>кофейня</span></span></div>
+        <p>Кофе, десерты, чаи и полноценная кухня. Уютное место, где вам всегда рады.</p>
+        <div class="socs" style="justify-content:flex-start"><a class="soc vk" href="#">VK</a><a class="soc tg" href="#">TG</a><a class="soc wa" href="#">WA</a><a class="soc ig" href="#">IG</a></div>
+      </div>
+    </div>
+    <div class="fcol"><h4>Разделы</h4><ul><li><a onclick="go('home')">Главная</a></li><li><a onclick="go('menu')">Меню</a></li><li><a onclick="go('about')">О нас</a></li><li><a onclick="go('notes')">Заметки</a></li><li><a onclick="go('support')">Поддержка</a></li></ul></div>
+    <div class="fcol"><h4>Меню</h4><ul><li><a onclick="go('menu')">Кофе</a></li><li><a onclick="go('menu')">Чаи</a></li><li><a onclick="go('menu')">Коктейли и Bubble tea</a></li><li><a onclick="go('menu')">Десерты</a></li><li><a onclick="go('menu')">Кухня и пицца</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 Кофейня «Бонжур». Bonjour!</span><span>Демо-версия сайта</span></div>
+</footer>
+
+<!-- ПАНЕЛЬ ЗАМЕТОК -->
+<div id="ov"></div>
+<aside id="notesPanel">
+  <div class="ntop"><h3>📝 Мои заметки</h3><button class="x" id="nX">✕</button></div>
+  <div class="nlist" id="nList"></div>
+  <div class="nbot">
+    <div class="total"><span style="font-weight:700">Итого</span><b id="nSum">0 ₽</b></div>
+    <textarea id="quickNote" placeholder="Заметка: без сахара, с корицей, к 15:00..."></textarea>
+    <button class="btn wide" id="toNotes">Открыть список →</button>
+    <button class="clr" id="nClear">Очистить</button>
+  </div>
+</aside>
+
+<div id="toast"></div>
+
+<script>
+/* ===== ОБРАБОТЧИК ФОТО: 2 источника, затем иллюстрация ===== */
+function IMGFAIL(img){
+  const alt=img.dataset.alt;
+  if(alt){img.dataset.alt='';img.src=alt;return;}
+  img.remove();
+}
+
+/* ===== ЛОГОТИП: идеально симметричный (зеркало) ===== */
+function LOGO(u){
+  return `<svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ov${u}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a4a2a"/><stop offset="45%" stop-color="#5c3419"/><stop offset="100%" stop-color="#3f2210"/>
+    </linearGradient>
+    <linearGradient id="sc${u}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5e3c"/><stop offset="100%" stop-color="#5c3419"/>
+    </linearGradient>
+    <g id="orn${u}" fill="none" stroke="url(#sc${u})" stroke-width="7" stroke-linecap="round">
+      <path d="M228 62c-16-10-16-24-12-30 8 2 18 14 12 30"/>
+      <path d="M150 84c-30-16-58-8-66 8-8 16 6 30 22 24 12-4 12-18 2-20"/>
+      <path d="M108 128c-28-12-52 0-52 18 0 16 18 24 30 14"/>
+      <path d="M64 186c-24 0-38 14-34 28 4 14 24 16 30 4"/>
+      <path d="M60 246c-22 8-28 26-18 36 10 10 28 4 28-10"/>
+      <path d="M104 306c-26 14-30 36-16 44 14 8 30-6 26-20"/>
+      <path d="M160 346c-22 20-16 40 0 44 16 4 26-12 18-24"/>
+      <path d="M226 358c-16 10-16 24-12 30 8-2 18-14 12-30"/>
+    </g>
+  </defs>
+  <use href="#orn${u}"/>
+  <use href="#orn${u}" transform="translate(500,0) scale(-1,1)"/>
+  <g fill="none" stroke="url(#sc${u})" stroke-width="7" stroke-linecap="round">
+    <path d="M250 54c-14-16-6-30 0-34 6 4 14 18 0 34"/>
+    <path d="M250 366c-14 16-6 30 0 34 6-4 14-18 0-34"/>
+  </g>
+  <ellipse cx="250" cy="210" rx="176" ry="118" fill="url(#ov${u})"/>
+  <ellipse cx="250" cy="210" rx="168" ry="110" fill="none" stroke="#f2e3c8" stroke-width="3.5" opacity=".92"/>
+  <ellipse cx="250" cy="210" rx="158" ry="101" fill="none" stroke="#f2e3c8" stroke-width="1.4" opacity=".55"/>
+  <text x="250" y="182" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="31" letter-spacing="4" fill="#f2e3c8">кофейня</text>
+  <text x="250" y="248" text-anchor="middle" font-family="'Great Vibes',cursive" font-size="72" fill="#f7e9cd">Бонжур</text>
+  <g stroke="#e3c766" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9">
+    <path d="M186 272h40"/><path d="M274 272h40"/>
+    <path d="M240 272c4-7 10-7 10 0 0-7 6-7 10 0"/>
+    <circle cx="232" cy="272" r="2.6" fill="#e3c766" stroke="none"/>
+    <circle cx="268" cy="272" r="2.6" fill="#e3c766" stroke="none"/>
+  </g>
+  </svg>`;
+}
+document.getElementById('iLogo').innerHTML=LOGO('a');
+document.getElementById('heroLogo').innerHTML=LOGO('b');
+document.getElementById('corner').innerHTML=LOGO('c');
+document.getElementById('navLogo').innerHTML=LOGO('d');
+document.getElementById('footLogo').innerHTML=LOGO('e');
+
+/* ===== ИНТРО ===== */
+(function(){
+  const w=document.getElementById('intro');let done=false;
+  function fin(){if(done)return;done=true;w.classList.add('gone');document.body.classList.remove('lock');setTimeout(()=>w.remove(),1000)}
+  setTimeout(fin,4200);
+  document.getElementById('skip').onclick=fin;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(fin,250);
+})();
+
+/* ===== ФОН: ЗЁРНА ===== */
+(function(){
+  const cv=document.getElementById('beans'),cx=cv.getContext('2d');
+  let W,H,DPR,items=[];
+  function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(DPR,0,0,DPR,0,0);gen()}
+  function gen(){items=[];const n=Math.round(W*H/62000);for(let i=0;i<n;i++)items.push({x:Math.random()*W,y:Math.random()*H,r:7+Math.random()*9,a:Math.random()*6.28,va:(Math.random()-.5)*.35,vy:.12+Math.random()*.3,vx:(Math.random()-.5)*.16,o:.07+Math.random()*.12})}
+  size();addEventListener('resize',size);
+  function bean(x,y,r,a,o){cx.save();cx.translate(x,y);cx.rotate(a);cx.globalAlpha=o;cx.fillStyle='#6b4226';cx.beginPath();cx.ellipse(0,0,r,r*.68,0,0,6.29);cx.fill();cx.strokeStyle='#f7efe2';cx.lineWidth=r*.16;cx.beginPath();cx.moveTo(-r*.82,0);cx.quadraticCurveTo(0,r*.34,r*.82,0);cx.stroke();cx.restore()}
+  let last=performance.now();
+  function loop(t){const dt=Math.min((t-last)/16.7,3);last=t;cx.clearRect(0,0,W,H);items.forEach(b=>{b.y-=b.vy*dt;b.x+=b.vx*dt;b.a+=b.va*.01*dt;if(b.y<-30){b.y=H+30;b.x=Math.random()*W}bean(b.x,b.y,b.r,b.a,b.o)});requestAnimationFrame(loop)}
+  requestAnimationFrame(loop);
+  addEventListener('scroll',()=>{cv.style.transform='translateY('+(scrollY*.05)+'px)'},{passive:true});
+})();
+
+/* ===== ИЛЛЮСТРАЦИИ (запасной слой) ===== */
+const ART=(()=>{
+  const E=s=>'data:image/svg+xml;utf8,'+encodeURIComponent(s);
+  const F=(c1,c2,inner)=>E(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="g" cx=".72" cy=".16"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="url(#b)"/><rect width="400" height="300" fill="url(#g)"/>${inner}</svg>`);
+  const PL=(cx,cy,rx,ry,c='#fffaf0')=>`<ellipse cx="${cx}" cy="${cy+6}" rx="${rx}" ry="${ry}" fill="rgba(0,0,0,.18)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${c}"/><ellipse cx="${cx}" cy="${cy}" rx="${rx-12}" ry="${ry-8}" fill="none" stroke="rgba(0,0,0,.07)" stroke-width="2"/>`;
+  const A={};
+  A.cup=(l,f)=>F('#6b4226','#33200f',`<ellipse cx="200" cy="250" rx="86" ry="15" fill="rgba(0,0,0,.28)"/><path d="M118 108h150v76q0 46-75 46t-75-46z" fill="#fffaf0"/><path d="M126 118h134v62q0 38-67 38t-67-38z" fill="${l}"/>${f?`<ellipse cx="193" cy="124" rx="66" ry="16" fill="#f4e6cf"/>`:`<ellipse cx="193" cy="122" rx="66" ry="14" fill="${l}" opacity=".75"/>`}<path d="M268 128h22q22 0 22 26t-22 26h-22" fill="none" stroke="#fffaf0" stroke-width="13"/><ellipse cx="193" cy="242" rx="86" ry="13" fill="#f0e2cc"/>`);
+  A.glass=(l,t)=>F('#8b5e3c','#4a2c1a',`<ellipse cx="200" cy="258" rx="58" ry="12" fill="rgba(0,0,0,.26)"/><path d="M150 62h100l-11 182q-1 14-15 14h-48q-14 0-15-14z" fill="#fff" opacity=".26"/><path d="M157 108h86l-9 134q-1 12-13 12h-42q-12 0-13-12z" fill="${l}"/>${t?`<path d="M157 108h86l-2 30h-82z" fill="${t}"/>`:''}<ellipse cx="200" cy="62" rx="50" ry="10" fill="#fff" opacity=".34"/><rect x="228" y="36" width="8" height="92" rx="4" fill="#e3c766" transform="rotate(13 232 82)"/>`);
+  A.ice=l=>F('#b5654a','#6b2f1c',`<ellipse cx="200" cy="258" rx="56" ry="12" fill="rgba(0,0,0,.26)"/><path d="M148 66h104l-12 178q-1 14-15 14h-50q-14 0-15-14z" fill="#fff" opacity=".26"/><path d="M155 112h90l-9 130q-1 12-13 12h-46q-12 0-13-12z" fill="${l}"/><g fill="#fff" opacity=".5"><rect x="170" y="126" width="24" height="24" rx="5" transform="rotate(14 182 138)"/><rect x="206" y="158" width="22" height="22" rx="5" transform="rotate(-12 217 169)"/></g><ellipse cx="200" cy="66" rx="52" ry="10" fill="#fff" opacity=".34"/>`);
+  A.bubble=(l,p)=>F('#7a4a8a','#3a1c4a',`<ellipse cx="200" cy="260" rx="58" ry="12" fill="rgba(0,0,0,.28)"/><path d="M146 74h108l-12 172q-1 14-16 14h-52q-15 0-16-14z" fill="#fff" opacity=".28"/><path d="M153 118h94l-9 126q-1 12-13 12h-50q-12 0-13-12z" fill="${l}"/><g fill="${p}"><circle cx="172" cy="228" r="9"/><circle cx="196" cy="238" r="9"/><circle cx="220" cy="228" r="9"/><circle cx="184" cy="212" r="8"/><circle cx="210" cy="212" r="8"/></g><path d="M146 74h108v22H146z" fill="#fff" opacity=".5"/><rect x="234" y="30" width="12" height="106" rx="6" fill="#e3c766" transform="rotate(11 240 83)"/>`);
+  A.tea=l=>F('#4f7a3a','#1f3d18',`<ellipse cx="200" cy="250" rx="84" ry="15" fill="rgba(0,0,0,.26)"/><path d="M124 112h144v70q0 44-72 44t-72-44z" fill="#fffaf0"/><path d="M132 122h128v58q0 36-64 36t-64-36z" fill="${l}"/><path d="M268 130h20q22 0 22 24t-22 24h-20" fill="none" stroke="#fffaf0" stroke-width="12"/><circle cx="228" cy="152" r="10" fill="#e0603a" opacity=".85"/>`);
+  A.lemon=l=>F('#2f8fa8','#0d4657',`<ellipse cx="200" cy="260" rx="56" ry="12" fill="rgba(0,0,0,.26)"/><path d="M150 66h100l-11 178q-1 14-15 14h-48q-14 0-15-14z" fill="#fff" opacity=".28"/><path d="M157 110h86l-9 132q-1 12-13 12h-42q-12 0-13-12z" fill="${l}"/><circle cx="244" cy="80" r="17" fill="#f2d34e"/><circle cx="244" cy="80" r="10" fill="#f7e58a"/><path d="M162 96q16-14 30-4" stroke="#4a7c2f" stroke-width="6" fill="none" stroke-linecap="round"/>`);
+  A.shake=l=>F('#c98a9c','#7a3a4a',`<ellipse cx="200" cy="262" rx="54" ry="12" fill="rgba(0,0,0,.26)"/><path d="M152 92h96l-10 152q-1 14-15 14h-46q-14 0-15-14z" fill="#fff" opacity=".3"/><path d="M159 126h82l-8 116q-1 12-13 12h-40q-12 0-13-12z" fill="${l}"/><path d="M152 92q10-26 48-26t48 26z" fill="#fffaf0"/><circle cx="200" cy="62" r="12" fill="#c0392b"/>`);
+  A.cheese=t=>F('#c9a227','#7a5a0a',PL(200,192,120,58)+`<path d="M132 176l68-64 68 64z" fill="#f5e3b8"/><path d="M132 176h136v26H132z" fill="#f0d79a"/><path d="M132 202h136v14q0 8-10 8H142q-10 0-10-8z" fill="#c9975a"/><path d="M150 160q50-22 100 0" stroke="${t}" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="200" cy="118" r="10" fill="${t}"/>`);
+  A.donut=g=>F('#b5654a','#6b2f1c',PL(200,186,120,58)+`<circle cx="200" cy="164" r="62" fill="#d9a45c"/><circle cx="200" cy="164" r="21" fill="#f7efe2"/><path d="M148 152q10-30 52-30t52 30q-8 14-24 10t-28 8-28-8-24-10z" fill="${g}"/>`);
+  A.eclair=g=>F('#8b5e3c','#4a2c1a',PL(200,188,124,58)+`<rect x="118" y="140" width="164" height="52" rx="26" fill="#e0b06a"/><rect x="124" y="136" width="152" height="26" rx="13" fill="${g}"/>`);
+  A.cake=c=>F('#b5654a','#6b2f1c',PL(200,196,120,56)+`<path d="M136 186l64-72 64 72z" fill="${c}"/><path d="M136 186h128v22H136z" fill="#fff6e0"/><circle cx="200" cy="112" r="10" fill="#c0392b"/>`);
+  A.icecream=t=>F('#c98a9c','#7a3a4a',`<ellipse cx="200" cy="256" rx="60" ry="12" fill="rgba(0,0,0,.26)"/><path d="M142 138h116l-22 92q-3 14-18 14h-36q-15 0-18-14z" fill="#fff" opacity=".28"/><circle cx="174" cy="126" r="32" fill="#fff8ec"/><circle cx="224" cy="130" r="28" fill="#fdf0e0"/><circle cx="200" cy="102" r="28" fill="#fffaf2"/><path d="M168 112q30-22 64-6" stroke="${t}" stroke-width="12" fill="none" stroke-linecap="round"/>`);
+  A.honey=()=>F('#e0a92c','#a5700a',`<path d="M140 128h120v96q0 16-18 16H158q-18 0-18-16z" fill="#f0b429"/><ellipse cx="200" cy="128" rx="60" ry="16" fill="#e3c766"/><rect x="146" y="112" width="108" height="20" rx="8" fill="#8b5e3c"/>`);
+  A.pizza=(a,b,c)=>F('#c0392b','#7a1a10',`<circle cx="200" cy="152" r="112" fill="#d9a45c"/><circle cx="200" cy="152" r="98" fill="#e8c07a"/><circle cx="200" cy="152" r="90" fill="#f0d089"/><g fill="${a}"><circle cx="164" cy="120" r="15"/><circle cx="238" cy="132" r="14"/><circle cx="182" cy="188" r="14"/><circle cx="242" cy="192" r="12"/></g><g fill="${b}"><circle cx="200" cy="146" r="12"/><circle cx="146" cy="164" r="11"/></g><g fill="${c}"><circle cx="196" cy="112" r="7"/><circle cx="252" cy="164" r="6"/></g>`);
+  A.salad=(a,b,c)=>F('#5c9b3f','#2f5d21',PL(200,170,130,72)+`<ellipse cx="200" cy="162" rx="104" ry="54" fill="${a}"/><circle cx="160" cy="150" r="20" fill="${b}"/><circle cx="228" cy="154" r="17" fill="${c}"/><circle cx="196" cy="178" r="15" fill="${b}"/>`);
+  A.soup=(l,t)=>F('#b8531f','#6b2a0d',PL(200,174,128,68,'#f3e3cc')+`<ellipse cx="200" cy="160" rx="94" ry="45" fill="${l}"/><ellipse cx="176" cy="152" rx="19" ry="9" fill="${t}"/><circle cx="205" cy="147" r="6" fill="#4a7c2f"/>`);
+  A.steak=()=>F('#a3341f','#5a1408',PL(200,174,130,68)+`<path d="M126 160q18-42 82-40t76 34q10 30-30 44t-92 2q-42-12-36-40z" fill="#8b4426"/><g stroke="#6b3018" stroke-width="5" stroke-linecap="round"><path d="M152 148l52 26"/><path d="M172 134l52 26"/></g>`);
+  A.chicken=()=>F('#d98a2c','#8a4a06',PL(200,176,128,66)+`<g fill="#c98a45" stroke="#a06a2c" stroke-width="3"><path d="M132 160q26-32 58-18t16 36q-26 20-56 8t-18-26z"/><path d="M212 148q30-26 58-8t8 38q-30 18-58 2t-8-32z"/></g>`);
+  A.wings=()=>F('#c05a1f','#6e2a06',PL(200,178,128,64)+`<g fill="#b5652c" stroke="#8a4519" stroke-width="3"><path d="M126 160q26-30 56-16t18 34q-24 20-52 8t-22-26z"/><path d="M212 144q30-24 56-6t10 36q-28 18-54 2t-12-32z"/></g>`);
+  A.fries=()=>F('#e8b62c','#a5700a',`<g fill="#f3d06a" stroke="#d9a93f" stroke-width="2"><rect x="140" y="88" width="17" height="110" rx="5" transform="rotate(-13 148 143)"/><rect x="196" y="68" width="17" height="130" rx="5"/><rect x="250" y="92" width="17" height="106" rx="5" transform="rotate(14 258 145)"/></g><path d="M126 170h148l-16 74q-2 12-16 12H158q-14 0-16-12z" fill="#c0392b"/>`);
+  A.rings=()=>F('#d99a3a','#8f5c0c',PL(200,178,124,62)+`<g fill="none" stroke="#e8bb6c" stroke-width="15"><circle cx="164" cy="154" r="29"/><circle cx="228" cy="166" r="25"/><circle cx="192" cy="198" r="23"/></g>`);
+  A.sticks=()=>F('#e8c15c','#a8801c',PL(200,178,124,62)+`<g fill="#f0cf85" stroke="#d4ab52" stroke-width="3"><rect x="128" y="142" width="110" height="23" rx="11" transform="rotate(-9 183 153)"/><rect x="146" y="174" width="110" height="23" rx="11" transform="rotate(5 201 185)"/></g>`);
+  A.nuggets=()=>F('#e0a63a','#9c6510',PL(200,178,124,62)+`<g fill="#e8b96a" stroke="#c9973f" stroke-width="3"><rect x="130" y="142" width="50" height="36" rx="15"/><rect x="188" y="134" width="52" height="38" rx="16"/><rect x="158" y="184" width="52" height="36" rx="15"/></g>`);
+  A.shrimp=()=>F('#e0703a','#8c3208',PL(200,178,124,62)+`<g fill="#f0925c" stroke="#c96a35" stroke-width="3"><path d="M136 158q28-28 56-10t-4 40q-30 12-50-6t-2-24z"/><path d="M212 150q28-26 54-8t-4 38q-30 12-48-6t-2-24z"/></g>`);
+  A.dumpling=()=>F('#9c7a56','#4e3520',PL(200,176,128,66)+`<g fill="#f2e2c4" stroke="#d9c39c" stroke-width="3"><path d="M132 160q18-28 42-16t14 32q-24 16-44 4t-12-20z"/><path d="M196 148q20-26 44-14t12 32q-26 16-46 2t-10-20z"/><path d="M162 198q20-24 44-12t12 30q-26 16-46 2t-10-20z"/></g>`);
+  A.skewer=()=>F('#a3341f','#5a1408',PL(200,176,130,66)+`<g stroke="#c9a05a" stroke-width="6" stroke-linecap="round"><path d="M118 130l164 62"/></g><g fill="#a85732" stroke="#7a3a1c" stroke-width="3"><circle cx="152" cy="142" r="17"/><circle cx="196" cy="158" r="17"/><circle cx="240" cy="174" r="17"/></g>`);
+  A.sauce=c=>F('#b83a2a','#6b1408',`<path d="M124 142h152l-14 82q-2 14-18 14H156q-16 0-18-14z" fill="#f5ead4"/><ellipse cx="200" cy="142" rx="76" ry="19" fill="#e6d7bb"/><ellipse cx="200" cy="140" rx="66" ry="14" fill="${c}"/>`);
+  return A;
+})();
+
+/* ===== ФОТО: основной источник + запасной ===== */
+const U=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=600&h=400&q=70`;
+const P=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop`;
+const IMG={
+  espresso:[U('photo-1510591509098-f4fdc6d0ff04'),P(302899)],
+  americano:[U('photo-1497935586351-b67a49e012bf'),P(312418)],
+  latte:[U('photo-1461023058943-07fcbe16d735'),P(312418)],
+  capp:[U('photo-1572442388796-11668a67e53d'),P(302899)],
+  raf:[U('photo-1541167760496-1628856ab772'),P(1417945)],
+  cocoa:[U('photo-1542990253-0d0f5be5f0ed'),P(1841108)],
+  matcha:[U('photo-1536256263959-770b48d817f0'),P(5946634)],
+  icecoffee:[U('photo-1517701550927-30cf4ba1dba5'),P(4109743)],
+  frap:[U('photo-1572490122747-3968b75cc699'),P(3728514)],
+  tea:[U('photo-1571934831395-4529b2a7e0eb'),P(1417945)],
+  fruittea:[U('photo-1597481499750-3e6b22637e12'),P(1638280)],
+  berrytea:[U('photo-1499638673689-79a0b5115d87'),P(1493080)],
+  honey:[U('photo-1587049352846-4a222e784d38'),P(1638280)],
+  cheesecake:[U('photo-1533134242443-d4fd215305ad'),P(1126359)],
+  cake:[U('photo-1578985545062-69928b1d9587'),P(291528)],
+  donut:[U('photo-1551024601-bec78aea704b'),P(1199960)],
+  eclair:[U('photo-1550617931-e17a7b70dce2'),P(2067396)],
+  icecream:[U('photo-1563805042-7684c019e1cb'),P(1362534)],
+  lemonade:[U('photo-1523371683702-1ec32cda80e0'),P(1194030)],
+  mojito:[U('photo-1551024709-8f23befc6f87'),P(2109105)],
+  cocktail:[U('photo-1514362545857-3bc16c4c7d1b'),P(338713)],
+  shake:[U('photo-1572490122747-3968b75cc699'),P(3728514)],
+  bubble:[U('photo-1558857563-b371033873b8'),P(7474373)],
+  pizza1:[U('photo-1574071318508-1cdbab80d002'),P(315755)],
+  pizza2:[U('photo-1628840042765-356cda07504e'),P(825661)],
+  pizza3:[U('photo-1513104890138-7c749659a591'),P(2147491)],
+  pizza4:[U('photo-1593560708920-61dd98c46a4e'),P(1146760)],
+  salad:[U('photo-1512621776951-a57141f2eefd'),P(1640777)],
+  caesar:[U('photo-1550304943-4f24f54ddde9'),P(1213710)],
+  greek:[U('photo-1540420773420-3366772f4999'),P(1211887)],
+  soup:[U('photo-1547592166-23acbe3a624b'),P(539451)],
+  borsch:[U('photo-1585032226651-759b368d7246'),P(1618898)],
+  steak:[U('photo-1600891964092-4316c288032e'),P(675951)],
+  chicken:[U('photo-1598103442097-8b74394b95c6'),P(361184)],
+  wings:[U('photo-1527477396000-e27163b481c2'),P(2338407)],
+  fries:[U('photo-1573080496219-bb080dd4f877'),P(1583884)],
+  rings:[U('photo-1639024471283-03518883512d'),P(1583884)],
+  sticks:[U('photo-1531749668029-2db88e4276c7'),P(4109111)],
+  nuggets:[U('photo-1562967916-eb82221dfb44'),P(60616)],
+  shrimp:[U('photo-1565680018434-b513d5e5fd47'),P(3763847)],
+  dumpling:[U('photo-1626804475297-41608ea09aeb'),P(5409017)],
+  skewer:[U('photo-1555939594-58d7cb561ad1'),P(1251198)],
+  sauce:[U('photo-1472476443507-c7a5948772fc'),P(1414130)]
+};
+
+/* ===== МЕНЮ ===== */
+const MENU={
+ coffee:{label:'☕ Кофе',subs:[
+  {id:'coffee-classic',label:'Классика',title:'☕ Классический кофе',items:[
+   {n:'Эспрессо',p:150,v:'70 мл',d:'Плотный, с карамельной сладостью',a:ART.cup('#3d2110',false),i:IMG.espresso},
+   {n:'Американо',p:150,v:'150 мл',d:'Эспрессо с горячей водой',a:ART.cup('#4a2c17',false),i:IMG.americano},
+   {n:'Мокиато',p:180,v:'200 мл',d:'Эспрессо с молочной пеной',a:ART.cup('#8a5c33',true),i:IMG.capp},
+   {n:'Капучино',p:180,v:'250 мл',d:'Классика с бархатной пенкой',a:ART.cup('#a8763f',true),i:IMG.capp,hit:'Хит'},
+   {n:'Латте',p:200,v:'350 мл',d:'Мягкий, молочный',a:ART.cup('#c99a5c',true),i:IMG.latte,hit:'Хит'},
+   {n:'Флэт уайт',p:250,v:'350 мл',d:'Двойной эспрессо, молоко',a:ART.cup('#b5834a',true),i:IMG.latte},
+   {n:'Мокко',p:280,v:'350 мл',d:'Кофе, молоко, шоколад, сироп на выбор',a:ART.cup('#6b3a1e',true),i:IMG.cocoa},
+   {n:'Раф',p:300,v:'250 мл',d:'Сливки, кофе, сироп: ореховый, лавандовый, кокосовый, шоколадный, ванильный, малиновый, вишнёвый, карамельный',a:ART.cup('#e0c39a',true),i:IMG.raf,hit:'8 сиропов'}
+  ]},
+  {id:'coffee-author',label:'Авторский',title:'✨ Авторские напитки',items:[
+   {n:'Гляссе шейк',p:300,v:'350 мл',d:'Эспрессо, молоко, мороженое',a:ART.shake('#c99a5c'),i:IMG.frap},
+   {n:'Зефирный латте',p:280,v:'350 мл',d:'Латте, сироп, маршмеллоу',a:ART.cup('#e8d5b0',true),i:IMG.latte},
+   {n:'Малина & кардамон',p:280,v:'350 мл',d:'Кофе, молоко, сублимированная малина, кардамон',a:ART.cup('#c96a7a',true),i:IMG.raf},
+   {n:'Бамбл',p:350,v:'350 мл',d:'Кофе с апельсиновым соком и карамелью',a:ART.glass('#e08a2e','#4a2c17'),i:IMG.icecoffee,hit:'Хит'},
+   {n:'Латте Dubai',p:300,v:'350 мл',d:'Кофе, молоко, шоколад, фисташка',a:ART.cup('#8fa86a',true),i:IMG.matcha},
+   {n:'Латте баунти',p:300,v:'350 мл',d:'Кокос и шоколад',a:ART.cup('#d9c9a8',true),i:IMG.latte},
+   {n:'Латте «Сникерс»',p:300,v:'350 мл',d:'Карамель, орех, шоколад',a:ART.cup('#a8622c',true),i:IMG.cocoa},
+   {n:'Латте «Орео»',p:300,v:'350 мл',d:'Печенье и сливки',a:ART.cup('#5c4a3a',true),i:IMG.latte},
+   {n:'Латте «Матча»',p:300,v:'350 мл',d:'Матча, молоко',a:ART.cup('#7cb342',true),i:IMG.matcha}
+  ]},
+  {id:'coffee-cold',label:'Холодный кофе',title:'🧊 Холодный кофе',items:[
+   {n:'Айс клубника',p:300,v:'350 мл',d:'Клубника, эспрессо, молоко, лёд',a:ART.ice('#d9536a'),i:IMG.icecoffee},
+   {n:'Эспрессо Тоник',p:250,v:'350 мл',d:'Эспрессо, тоник, лимон',a:ART.ice('#8a5c33'),i:IMG.icecoffee},
+   {n:'Айс латте',p:250,v:'350 мл',d:'Кофе, молоко, лёд',a:ART.ice('#c99a5c'),i:IMG.icecoffee},
+   {n:'Фрапучино',p:250,v:'350 мл',d:'Взбитый кофейный напиток со льдом',a:ART.shake('#a8763f'),i:IMG.frap}
+  ]},
+  {id:'coffee-other',label:'Какао и добавки',title:'🍫 Какао и добавки',items:[
+   {n:'Горячий шоколад',p:250,v:'250 мл',d:'Густой, на настоящем шоколаде',a:ART.cup('#4a2410',true),i:IMG.cocoa},
+   {n:'Какао с маршмеллоу',p:250,v:'250 мл',d:'Какао и воздушный зефир',a:ART.cup('#6b3a1e',true),i:IMG.cocoa},
+   {n:'Растительное молоко',p:100,v:'добавка',d:'К любому напитку',a:ART.glass('#f0e6d2','#fff'),i:IMG.latte}
+  ]}
+ ]},
+ tea:{label:'🍵 Чай',subs:[
+  {id:'tea-classic',label:'Классический',title:'🍵 Классический чай',items:[
+   {n:'Чай чёрный / зелёный',p:200,v:'500 мл',d:'На выбор',a:ART.tea('#8a4426'),i:IMG.tea},
+   {n:'Чай молочный улун',p:200,v:'500 мл',d:'Мягкий молочный вкус',a:ART.tea('#b5c98a'),i:IMG.fruittea},
+   {n:'Глинтвейн',p:200,v:'500 мл',d:'Пряный согревающий напиток',a:ART.tea('#7a1f2e'),i:IMG.berrytea},
+   {n:'Брызги шампанского',p:200,v:'500 мл',d:'Игристое настроение без алкоголя',a:ART.tea('#e8d58a'),i:IMG.fruittea},
+   {n:'Весёлый фрукт',p:200,v:'500 мл',d:'Фруктовый микс',a:ART.tea('#e07a2e'),i:IMG.fruittea},
+   {n:'Вишнёвый пунш',p:200,v:'500 мл',d:'Насыщенный вишнёвый вкус',a:ART.tea('#a82a3a'),i:IMG.berrytea}
+  ]},
+  {id:'tea-author',label:'Авторский',title:'🌿 Авторские чаи · 500 мл',items:[
+   {n:'Облепиха с корицей',p:300,v:'500 мл',d:'Облепиха, апельсин, лимон, корица, мёд',a:ART.tea('#f0a63c'),i:IMG.berrytea,hit:'Хит'},
+   {n:'Горячий цитрус',p:300,v:'500 мл',d:'Апельсин, лимон, яблоко, имбирь, зелёный чай',a:ART.tea('#e8b62c'),i:IMG.fruittea},
+   {n:'Клюквенный чай',p:300,v:'500 мл',d:'Клюква, апельсин, лимон, корица',a:ART.tea('#c0392b'),i:IMG.berrytea},
+   {n:'Травяной чай',p:300,v:'500 мл',d:'Мята, мелисса, чабрец, лимон, имбирь',a:ART.tea('#7cb342'),i:IMG.tea},
+   {n:'Чай имбирь-облепиха',p:300,v:'500 мл',d:'Облепиха, имбирь, апельсин, лимон',a:ART.tea('#e8a02c'),i:IMG.berrytea},
+   {n:'Волшебный чай',p:300,v:'500 мл',d:'Имбирь, корица, кардамон, гвоздика, каркаде, лимон, апельсин, яблоко, изюм',a:ART.tea('#8e2a5a'),i:IMG.berrytea,hit:'9 ингредиентов'},
+   {n:'Иммунный чай',p:300,v:'500 мл',d:'Зелёный чай, имбирь, корица, анис, мята, апельсин, лимон, яблоко',a:ART.tea('#9ec96a'),i:IMG.tea},
+   {n:'Чай имбирный',p:300,v:'500 мл',d:'Имбирь, лимон, мята',a:ART.tea('#d9c94e'),i:IMG.fruittea},
+   {n:'Мёд',p:50,v:'добавка',d:'К любому чаю',a:ART.honey(),i:IMG.honey}
+  ]}
+ ]},
+ cocktails:{label:'🍹 Коктейли',subs:[
+  {id:'lemonades',label:'Лимонады',title:'🍋 Лимонады · 350 мл',items:[
+   {n:'Классический',p:200,v:'350 мл',d:'Лимон, содовая, сироп',a:ART.lemon('#f2e58a'),i:IMG.lemonade},
+   {n:'Цитрусовый',p:250,v:'350 мл',d:'Лимон, апельсин, лайм, содовая, сироп',a:ART.lemon('#f5c451'),i:IMG.lemonade},
+   {n:'Клубничный',p:250,v:'350 мл',d:'Лимон, содовая, клубника, сироп',a:ART.lemon('#e8556a'),i:IMG.lemonade,hit:'Хит'},
+   {n:'Малина-черника',p:250,v:'350 мл',d:'Малина, черника, лимон, содовая, сироп',a:ART.lemon('#7a3a8a'),i:IMG.lemonade},
+   {n:'Манго-маракуя',p:250,v:'350 мл',d:'Манго, маракуя, лимон, содовая, сироп',a:ART.lemon('#f0a63c'),i:IMG.lemonade},
+   {n:'Клубника-Базилик',p:250,v:'350 мл',d:'Клубника, содовая, лимон, сироп',a:ART.lemon('#d9536a'),i:IMG.lemonade},
+   {n:'Малина-маракуя',p:250,v:'350 мл',d:'Малина, маракуя, содовая, лимон, сироп',a:ART.lemon('#d94f7a'),i:IMG.lemonade},
+   {n:'Землянично-лавандовый',p:200,v:'350 мл',d:'Лимон, содовая, сироп',a:ART.lemon('#a87ac9'),i:IMG.lemonade}
+  ]},
+  {id:'cocktails-main',label:'Коктейли',title:'🍸 Коктейли',items:[
+   {n:'Молочный',p:200,v:'300 мл',d:'В ассортименте',a:ART.shake('#f0e2c4'),i:IMG.shake},
+   {n:'Лавандовый шорле',p:200,v:'300 мл',d:'Содовая, сироп лаванды, лимон',a:ART.lemon('#b58ac9'),i:IMG.lemonade},
+   {n:'Слива колада',p:250,v:'350 мл',d:'Сливки, кокосовый сироп, ананасовый сок',a:ART.shake('#f5e6b8'),i:IMG.shake},
+   {n:'Оазис',p:300,v:'350 мл',d:'Сироп Блю Кюрасао, швепс',a:ART.lemon('#2fa8d9'),i:IMG.cocktail},
+   {n:'Авторский сидр',p:300,v:'300 мл',d:'Сидр, лимон, сироп на выбор',a:ART.lemon('#e0a92c'),i:IMG.cocktail},
+   {n:'Голубые гаваи',p:300,v:'300 мл',d:'Спрайт, Блю Кюрасао, ананасовый сок',a:ART.lemon('#26c6da'),i:IMG.cocktail,hit:'Хит'},
+   {n:'Тоник-грейпфрут',p:250,v:'350 мл',d:'Тоник, грейпфрут, сироп',a:ART.lemon('#e88a7a'),i:IMG.lemonade},
+   {n:'Мохито',p:200,v:'350 мл',d:'Мята, лимон, содовая, сироп',a:ART.lemon('#9ec96a'),i:IMG.mojito,hit:'Хит'},
+   {n:'Мохито-спрайт',p:250,v:'350 мл',d:'Спрайт, мята, лимон, лайм, сиропы',a:ART.lemon('#b5d98a'),i:IMG.mojito},
+   {n:'Мохито с манго',p:250,v:'350 мл',d:'Манго, мята, лимон, содовая, сироп',a:ART.lemon('#f0c451'),i:IMG.mojito},
+   {n:'Мохито-Тархун',p:200,v:'350 мл',d:'Мята, содовая, сироп, лимон',a:ART.lemon('#4fa86a'),i:IMG.mojito},
+   {n:'Мохито грейпфрут',p:250,v:'350 мл',d:'Мята, грейпфрут, лимон, содовая',a:ART.lemon('#e8a08a'),i:IMG.mojito}
+  ]},
+  {id:'aloe',label:'Aloe',title:'🌱 Aloe · 350 ₽',items:[
+   {n:'Апельсиновый Сприц',p:350,v:'350 мл',d:'Апельсин, грейпфрут, алоэ, содовая',a:ART.lemon('#f39c12'),i:IMG.cocktail},
+   {n:'Лагуна Алое',p:350,v:'350 мл',d:'Сок алоэ, сок ананаса, кокосовое молоко',a:ART.lemon('#7ad9c4'),i:IMG.cocktail},
+   {n:'Тропики Алое',p:350,v:'350 мл',d:'Манго, имбирь, лимон, ананас, алоэ, содовая',a:ART.lemon('#f0c451'),i:IMG.cocktail},
+   {n:'Коктейль Витаминка',p:350,v:'350 мл',d:'Клубника, малина, апельсин, алоэ',a:ART.lemon('#e8556a'),i:IMG.cocktail}
+  ]},
+  {id:'bubble',label:'Bubble tea',title:'🧋 Bubble tea · 300 ₽',items:[
+   {n:'Манго-Апельсин',p:300,v:'350 мл',d:'Жасминовый чай, манго, лимон, апельсин',a:ART.bubble('#f0a63c','#3a2416'),i:IMG.bubble},
+   {n:'Жасмин-Манго',p:300,v:'350 мл',d:'Жасминовый чай, манго, лимон',a:ART.bubble('#f5c451','#3a2416'),i:IMG.bubble},
+   {n:'Жасмин-Малина',p:300,v:'350 мл',d:'Малина, жасминовый чай, лимон',a:ART.bubble('#d94f7a','#3a2416'),i:IMG.bubble},
+   {n:'Гибискус-Малина',p:300,v:'350 мл',d:'Чай гибискус, малина, лимон, семена чиа',a:ART.bubble('#a82a5a','#3a2416'),i:IMG.bubble}
+  ]},
+  {id:'tapioca',label:'Тапиока',title:'🧋 Тапиока · 350 ₽',items:[
+   {n:'Латте карамельный',p:350,v:'350 мл',d:'Кофе, молоко, карамель, тапиока',a:ART.bubble('#c99a5c','#3a2416'),i:IMG.bubble},
+   {n:'Латте Матча-фисташка',p:350,v:'350 мл',d:'Матча, фисташка, молоко, тапиока',a:ART.bubble('#8fa86a','#3a2416'),i:IMG.bubble,hit:'Хит'},
+   {n:'Орео с сырной шапкой',p:350,v:'350 мл',d:'Печенье орео, молоко, сырная шапка',a:ART.bubble('#5c4a3a','#3a2416'),i:IMG.bubble},
+   {n:'Кофе «Пряная груша»',p:350,v:'350 мл',d:'Кофе, груша, специи, тапиока',a:ART.bubble('#c9a05a','#3a2416'),i:IMG.bubble},
+   {n:'Клубничный чизкейк',p:350,v:'350 мл',d:'Клубника, ванильное молоко, сырная шапка',a:ART.bubble('#e8859a','#3a2416'),i:IMG.bubble},
+   {n:'Латте-матча с клубникой',p:350,v:'350 мл',d:'Матча, клубника, молоко, тапиока',a:ART.bubble('#9ec96a','#3a2416'),i:IMG.bubble},
+   {n:'Bubble tea «Черничный Анчан»',p:350,v:'350 мл',d:'Черника, анчан, молоко',a:ART.bubble('#5a4a9c','#3a2416'),i:IMG.bubble},
+   {n:'Bubble tea «Космос»',p:350,v:'350 мл',d:'Чай анчан, молоко, карамель, сырная шапка',a:ART.bubble('#3a4a8a','#3a2416'),i:IMG.bubble,hit:'Космос'},
+   {n:'Bubble tea «Айсберг»',p:350,v:'350 мл',d:'Синяя матча, молоко, малина, кокос',a:ART.bubble('#4ac9d9','#3a2416'),i:IMG.bubble}
+  ]},
+  {id:'juiceballs',label:'Джус боллы',title:'🫧 Джус боллы и шейки',items:[
+   {n:'Джус боллы',p:300,v:'350 мл',d:'Напиток с лопающимися шариками сока',a:ART.bubble('#f0a63c','#e8556a'),i:IMG.bubble},
+   {n:'Милк шейк с джус боллами',p:null,v:'350 мл',d:'Молочный шейк с шариками сока',a:ART.shake('#f0e2c4'),i:IMG.shake},
+   {n:'Лимонад клубника-арбуз',p:null,v:'350 мл',d:'',a:ART.lemon('#e8556a'),i:IMG.lemonade},
+   {n:'Электрик лимонад',p:null,v:'350 мл',d:'',a:ART.lemon('#2fa8d9'),i:IMG.lemonade},
+   {n:'Лимонад манго-персик',p:null,v:'350 мл',d:'',a:ART.lemon('#f0a63c'),i:IMG.lemonade},
+   {n:'Лимонад клубника-грейпфрут',p:null,v:'350 мл',d:'',a:ART.lemon('#e8859a'),i:IMG.lemonade},
+   {n:'Лимонад груша-маракуя',p:null,v:'350 мл',d:'',a:ART.lemon('#c9d94e'),i:IMG.lemonade},
+   {n:'Лимонад манго-апельсин',p:null,v:'350 мл',d:'',a:ART.lemon('#f5a451'),i:IMG.lemonade},
+   {n:'Тоник клубника-грейпфрут',p:null,v:'350 мл',d:'',a:ART.lemon('#e8a08a'),i:IMG.lemonade}
+  ]}
+ ]},
+ desserts:{label:'🍰 Десерты',subs:[
+  {id:'desserts-all',label:'Все десерты',title:'🍰 Десерты',items:[
+   {n:'Чизкейк классический',p:300,v:'порция',d:'Соусы на выбор: клубника, малина, карамель, шоколад',a:ART.cheese('#c0392b'),i:IMG.cheesecake,hit:'Хит'},
+   {n:'Чизкейк шоколадный',p:250,v:'порция',d:'Из ассортимента',a:ART.cheese('#5c3419'),i:IMG.cheesecake},
+   {n:'Чизкейк кокосовый',p:250,v:'порция',d:'Из ассортимента',a:ART.cheese('#f0e6d2'),i:IMG.cheesecake},
+   {n:'Чизкейк фисташковый',p:250,v:'порция',d:'Из ассортимента',a:ART.cheese('#8fa86a'),i:IMG.cheesecake},
+   {n:'Торт в ассортименте',p:300,v:'порция',d:'Спрашивайте у бариста',a:ART.cake('#c96a7a'),i:IMG.cake},
+   {n:'Донат',p:150,v:'1 шт',d:'Свежая выпечка с глазурью',a:ART.donut('#e8859a'),i:IMG.donut},
+   {n:'Эклеры в ассортименте',p:200,v:'1 шт',d:'Заварное тесто с кремом',a:ART.eclair('#6b3a1e'),i:IMG.eclair},
+   {n:'Мороженое с наполнителями',p:250,v:'порция',d:'Клубника, малина, смородина, шоколад',a:ART.icecream('#c0392b'),i:IMG.icecream},
+   {n:'Вишня в шоколаде',p:250,v:'порция',d:'Шоколадное мороженое с вишней и шоколадным соусом',a:ART.icecream('#7a1f2e'),i:IMG.icecream},
+   {n:'Мороженое «Сникер»',p:250,v:'порция',d:'Карамель, шоколад, орехи',a:ART.icecream('#a8622c'),i:IMG.icecream,hit:'Хит'}
+  ]}
+ ]},
+ kitchen:{label:'🍽 Кухня',subs:[
+  {id:'salads',label:'Салаты',title:'🥗 Салаты',items:[
+   {n:'Греческий',p:450,v:'220 г',d:'Листья салата, томаты, огурцы, соус, перец, маслины, сыр Фета',a:ART.salad('#8fc06a','#f5f0e0','#c0392b'),i:IMG.greek},
+   {n:'С хрустящими баклажанами',p:500,v:'порция',d:'Баклажан, томаты, листья салата, кинза, сливочный сыр, кунжут',a:ART.salad('#7a4a8a','#c0392b','#f5f0e0'),i:IMG.salad,hit:'Хит'},
+   {n:'Столичный',p:500,v:'200 г',d:'Куриная грудка, огурец солёный, яйцо, картофель, горошек',a:ART.salad('#e8d5a0','#8fc06a','#f0c451'),i:IMG.salad},
+   {n:'Цезарь с курицей',p:550,v:'230 г',d:'Айсберг, куриное филе, черри, гренки, перепелиные яйца, Пармезан, соус Цезарь',a:ART.salad('#9ec96a','#e8c88a','#c0392b'),i:IMG.caesar},
+   {n:'Цезарь с лососем',p:750,v:'230 г',d:'Айсберг, лосось, черри, гренки, перепелиные яйца, Пармезан, соус Цезарь',a:ART.salad('#9ec96a','#f0925c','#c0392b'),i:IMG.caesar},
+   {n:'Цезарь с креветкой',p:700,v:'230 г',d:'Айсберг, королевские креветки, черри, гренки, яйца, Пармезан, соус',a:ART.salad('#9ec96a','#f0925c','#c0392b'),i:IMG.caesar},
+   {n:'Восторг',p:680,v:'200 г',d:'Ветчина, куриное филе гриль, телятина, огурец, лист салата, шампиньоны, кукуруза',a:ART.salad('#a85732','#f0c451','#8fc06a'),i:IMG.salad},
+   {n:'Курица с апельсином',p:500,v:'порция',d:'Микс салата, филе курицы гриль, дольки апельсина, черри, перепелиные яйца, огурец',a:ART.salad('#8fc06a','#f39c12','#c0392b'),i:IMG.salad}
+  ]},
+  {id:'soups',label:'Первые блюда',title:'🍲 Первые блюда',items:[
+   {n:'Суп лапша',p:250,v:'порция',d:'Бульон, курица, лапша',a:ART.soup('#e8c98a','#f0d9a8'),i:IMG.soup},
+   {n:'Окрошка',p:350,v:'порция',d:'Ветчина, яйцо, огурец, картофель, зелень',a:ART.soup('#e8e0c8','#8fc06a'),i:IMG.borsch}
+  ]},
+  {id:'hot',label:'Горячее',title:'🔥 Горячие блюда',items:[
+   {n:'Стейк свиной гриль',p:590,v:'порция',d:'Картофель по-сельски, овощи, соус кетчуп',a:ART.steak(),i:IMG.steak,hit:'Хит'},
+   {n:'Куриный стейк гриль',p:500,v:'порция',d:'Картофель, овощи, чесночный соус',a:ART.chicken(),i:IMG.chicken},
+   {n:'Крылышки «Баффало»',p:380,v:'порция',d:'Острые',a:ART.wings(),i:IMG.wings,hit:'Остро'},
+   {n:'Шницель куриный',p:450,v:'порция',d:'С чесночным соусом',a:ART.chicken(),i:IMG.chicken},
+   {n:'Шашлычки куриные',p:350,v:'шпажка',d:'Соус чесночный / кетчуп',a:ART.skewer(),i:IMG.skewer},
+   {n:'Шашлычки свиные',p:400,v:'шпажка',d:'Соус чесночный / кетчуп',a:ART.skewer(),i:IMG.skewer},
+   {n:'Пельмени домашние',p:350,v:'200 г',d:'Со сметаной',a:ART.dumpling(),i:IMG.dumpling,hit:'Своё'},
+   {n:'Вареники домашние',p:250,v:'порция',d:'С картошкой и сметаной',a:ART.dumpling(),i:IMG.dumpling,hit:'Своё'},
+   {n:'Стрипсы',p:390,v:'порция',d:'С горчично-медовым соусом',a:ART.nuggets(),i:IMG.nuggets},
+   {n:'Нагетсы',p:300,v:'порция',d:'С соусом кетчуп',a:ART.nuggets(),i:IMG.nuggets},
+   {n:'Кольца кальмара',p:350,v:'порция',d:'С чесночным соусом',a:ART.rings(),i:IMG.rings},
+   {n:'Креветки в темпуре',p:500,v:'4 шт',d:'С соусом сладкий чили',a:ART.shrimp(),i:IMG.shrimp},
+   {n:'Луковые кольца',p:260,v:'порция',d:'С медово-горчичным соусом',a:ART.rings(),i:IMG.rings},
+   {n:'Сырные палочки',p:350,v:'порция',d:'С чесночным соусом',a:ART.sticks(),i:IMG.sticks}
+  ]},
+  {id:'sides',label:'Гарниры',title:'🍟 Гарниры',items:[
+   {n:'Фри картофель',p:170,v:'порция',d:'Хрустящий',a:ART.fries(),i:IMG.fries},
+   {n:'Картофель по-сельски',p:170,v:'порция',d:'Со специями',a:ART.fries(),i:IMG.fries}
+  ]},
+  {id:'sauces',label:'Соусы',title:'🥫 Соусы · 50 ₽',items:[
+   {n:'Кетчуп',p:50,v:'порция',d:'',a:ART.sauce('#c0392b'),i:IMG.sauce},
+   {n:'Горчично-медовый',p:50,v:'порция',d:'',a:ART.sauce('#e8c02c'),i:IMG.sauce},
+   {n:'Чесночный',p:50,v:'порция',d:'',a:ART.sauce('#f5f0e0'),i:IMG.sauce},
+   {n:'Кисло-сладкий',p:50,v:'порция',d:'',a:ART.sauce('#d9642a'),i:IMG.sauce},
+   {n:'Брусничный',p:50,v:'порция',d:'',a:ART.sauce('#8e2a3a'),i:IMG.sauce},
+   {n:'Ореховый',p:50,v:'порция',d:'',a:ART.sauce('#b5834a'),i:IMG.sauce},
+   {n:'Сладкий чили',p:50,v:'порция',d:'',a:ART.sauce('#e05a2a'),i:IMG.sauce},
+   {n:'Сырный',p:50,v:'порция',d:'',a:ART.sauce('#f0c86a'),i:IMG.sauce}
+  ]}
+ ]},
+ pizza:{label:'🍕 Пицца',subs:[
+  {id:'pizza-classic',label:'Классика',title:'🍕 Классическая пицца',items:[
+   {n:'Маргарита',p:400,v:'350 г',d:'Томаты, моцарелла',a:ART.pizza('#c0392b','#f5f0e0','#4a7c2f'),i:IMG.pizza1},
+   {n:'Классическая',p:530,v:'450 г',d:'Курица, грибы, томаты, моцарелла',a:ART.pizza('#c9a05a','#c0392b','#8b5e3c'),i:IMG.pizza2},
+   {n:'Фирменная',p:590,v:'500 г',d:'Курица гриль, бекон, грибы, томаты, сливочный соус, моцарелла, каперсы',a:ART.pizza('#a85732','#c0392b','#4a7c2f'),i:IMG.pizza3,hit:'Хит'},
+   {n:'Гавайская',p:500,v:'500 г',d:'Курица, ветчина, ананас, моцарелла',a:ART.pizza('#e8859a','#f0c451','#f5f0e0'),i:IMG.pizza4},
+   {n:'Пепперони',p:570,v:'500 г',d:'Салями пепперони, томаты, моцарелла, чили по желанию',a:ART.pizza('#c0392b','#a8231f','#4a7c2f'),i:IMG.pizza2,hit:'Хит'},
+   {n:'4 сыра',p:590,v:'400 г',d:'Моцарелла, маасдам, пармезан, дор блю, сливочный соус, песто',a:ART.pizza('#f0d089','#e8c88a','#7cb342'),i:IMG.pizza3},
+   {n:'Мексиканская',p:580,v:'500 г',d:'Курица, ветчина, грибы, кукуруза, томаты, моцарелла, чили',a:ART.pizza('#c0392b','#f0c451','#4a7c2f'),i:IMG.pizza1},
+   {n:'Охотничья',p:550,v:'500 г',d:'Охотничьи колбаски, грибы, маслины, солёный огурчик, томаты, моцарелла',a:ART.pizza('#8a4426','#3a3a4a','#c0392b'),i:IMG.pizza4}
+  ]},
+  {id:'pizza-meat',label:'Мясные',title:'🥓 Мясные пиццы',items:[
+   {n:'Деревенская',p:600,v:'500 г',d:'Свинина, бекон, грибы, болгарский перец, лук, солёный огурец, томаты, моцарелла',a:ART.pizza('#a85732','#8b5e3c','#c0392b'),i:IMG.pizza3},
+   {n:'Мясная',p:590,v:'500 г',d:'Копчёная курица, ветчина, бекон, грибы, лук, томаты, моцарелла',a:ART.pizza('#a85732','#c0392b','#8b5e3c'),i:IMG.pizza2},
+   {n:'Немецкая',p:630,v:'500 г',d:'Говядина, куриное филе, охотничьи колбаски, маринованные огурцы, лук, томаты, грибы, моцарелла',a:ART.pizza('#8a4426','#a85732','#4a7c2f'),i:IMG.pizza4},
+   {n:'Микс колбасок',p:590,v:'500 г',d:'Ветчина, салями, охотничьи колбаски, бекон, грибы, лук, томаты, моцарелла',a:ART.pizza('#c0392b','#8a4426','#a85732'),i:IMG.pizza2},
+   {n:'3 мяса',p:655,v:'500 г',d:'Курица, свинина, телятина, помидоры, грибы, маринованные огурцы, лук, перец, моцарелла',a:ART.pizza('#a85732','#8a4426','#c0392b'),i:IMG.pizza3,hit:'Хит'},
+   {n:'Бургер',p:600,v:'500 г',d:'Свинина, курица, бекон, соус бургер, томаты, маринованные огурцы, лук, моцарелла, чеддер',a:ART.pizza('#a85732','#f0c451','#c0392b'),i:IMG.pizza4},
+   {n:'Барбекю',p:570,v:'500 г',d:'Курица, бекон, лук, моцарелла, томаты, солёный огурчик, соус барбекю',a:ART.pizza('#6b3a1e','#a85732','#c0392b'),i:IMG.pizza1}
+  ]},
+  {id:'pizza-special',label:'Особые',title:'✨ Особые пиццы',items:[
+   {n:'Цезарь',p:580,v:'500 г',d:'Куриное филе гриль, бекон, томаты, айсберг, моцарелла, пармезан',a:ART.pizza('#9ec96a','#a85732','#c0392b'),i:IMG.pizza1},
+   {n:'Ортолана',p:490,v:'500 г',d:'Грибы, помидоры, болгарский перец, кукуруза, маслины, моцарелла',a:ART.pizza('#8b5e3c','#c0392b','#f0c451'),i:IMG.pizza2},
+   {n:'Филадельфия',p:850,v:'500 г',d:'Сливочный сыр, лосось, помидоры, зелень, моцарелла',a:ART.pizza('#f0925c','#f5f0e0','#4a7c2f'),i:IMG.pizza3,hit:'Премиум'},
+   {n:'Морская',p:850,v:'500 г',d:'Лосось, мини-осьминоги, креветки, мидии, кальмары, оливки, томаты, сливочный соус, моцарелла, пармезан',a:ART.pizza('#f0925c','#e8859a','#3a3a4a'),i:IMG.pizza4,hit:'Премиум'},
+   {n:'С креветками и песто',p:800,v:'500 г',d:'Королевские креветки, томаты, сливочный соус, моцарелла, песто',a:ART.pizza('#f0925c','#7cb342','#c0392b'),i:IMG.pizza2},
+   {n:'Диабло',p:600,v:'500 г',d:'Острая салями, пряная курица, грибы, халапеньо, томаты, сладкий перец, лук, моцарелла, барбекю',a:ART.pizza('#c0392b','#4a7c2f','#a8231f'),i:IMG.pizza1,hit:'Остро'},
+   {n:'Терияки',p:550,v:'500 г',d:'Курица гриль, сладкий перец, лук, томаты, моцарелла, соус терияки',a:ART.pizza('#6b3a1e','#c0392b','#f0c451'),i:IMG.pizza3},
+   {n:'Жульен',p:550,v:'500 г',d:'Сливочно-грибной соус, курица, грибы, моцарелла',a:ART.pizza('#c9a05a','#8b5e3c','#f5f0e0'),i:IMG.pizza4},
+   {n:'Песто',p:590,v:'500 г',d:'Куриное филе гриль, сливочный соус, песто, томаты, фета, каперсы',a:ART.pizza('#7cb342','#c0392b','#f5f0e0'),i:IMG.pizza2}
+  ]}
+ ]}
+};
+const ALL={};
+Object.values(MENU).forEach(c=>c.subs.forEach(s=>s.items.forEach(i=>{i.key=s.id+'|'+i.n;ALL[i.key]=i})));
+
+/* ===== РЕНДЕР ===== */
+const money=n=>n.toLocaleString('ru-RU')+' ₽';
+function cardHTML(it,i){
+  const price=it.p==null?'по запросу':money(it.p);
+  const btn=it.p==null?`<button class="add ask">Цена по запросу</button>`:`<button class="add" data-k="${it.key}">В заметки +</button>`;
+  return `<article class="card" style="animation-delay:${Math.min(i*.04,.5)}s">
+   <div class="pic">
+     ${it.hit?`<span class="bdg">${it.hit}</span>`:''}
+     <img class="art" src="${it.a}" alt="${it.n}" loading="lazy" decoding="async">
+     <img class="ph" src="${it.i[0]}" data-alt="${it.i[1]}" alt="${it.n}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('ok')" onerror="IMGFAIL(this)">
+   </div>
+   <div class="body">
+     <div class="row"><h3 class="nm">${it.n}</h3><span class="pr">${price}</span></div>
+     ${it.d?`<p class="ds">${it.d}</p>`:''}
+     ${it.v?`<span class="mt">${it.v}</span>`:''}
+     ${btn}
+   </div></article>`;
+}
+(function build(){
+  const tabs=document.getElementById('tabs'),cats=document.getElementById('cats');
+  Object.entries(MENU).forEach(([k,c],ci)=>{
+    const b=document.createElement('button');
+    b.className='tab'+(ci===0?' on':'');b.textContent=c.label;
+    b.onclick=()=>{tabs.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+      cats.querySelectorAll('.cat').forEach(x=>x.classList.remove('on'));document.getElementById('cat-'+k).classList.add('on')};
+    tabs.appendChild(b);
+    const box=document.createElement('div');box.className='cat'+(ci===0?' on':'');box.id='cat-'+k;
+    const st=document.createElement('div');st.className='subtabs';box.appendChild(st);
+    c.subs.forEach((s,si)=>{
+      const sb=document.createElement('button');sb.className='stab'+(si===0?' on':'');sb.textContent=s.label;
+      sb.onclick=()=>{st.querySelectorAll('.stab').forEach(x=>x.classList.remove('on'));sb.classList.add('on');
+        box.querySelectorAll('.sc').forEach(x=>x.classList.remove('on'));box.querySelector('#sc-'+s.id).classList.add('on')};
+      st.appendChild(sb);
+      const sec=document.createElement('div');sec.className='sc'+(si===0?' on':'');sec.id='sc-'+s.id;
+      sec.innerHTML=`<h3 class="cat-h">${s.title}</h3><div class="grid">${s.items.map(cardHTML).join('')}</div>`;
+      box.appendChild(sec);
+    });
+    cats.appendChild(box);
+  });
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('.add');if(!b||b.classList.contains('ask'))return;
+    addItem(b.dataset.k);b.classList.add('in');b.textContent='Добавлено ✓';
+    setTimeout(()=>{b.classList.remove('in');b.textContent='В заметки +'},1200);
+  });
+})();
+
+/* ===== ЗАМЕТКИ ===== */
+const $=id=>document.getElementById(id);
+let list={};
+try{list=JSON.parse(localStorage.getItem('bonjour_list')||'{}')}catch(e){list={}}
+let note=localStorage.getItem('bonjour_note')||'';
+const save=()=>{localStorage.setItem('bonjour_list',JSON.stringify(list));localStorage.setItem('bonjour_note',note)};
+const total=()=>Object.entries(list).reduce((s,[k,q])=>s+(ALL[k]&&ALL[k].p?ALL[k].p*q:0),0);
+const count=()=>Object.values(list).reduce((a,b)=>a+b,0);
+function addItem(k){list[k]=(list[k]||0)+1;save();render();toast('Добавлено в заметки 📝')}
+function setQty(k,d){list[k]=(list[k]||0)+d;if(list[k]<=0)delete list[k];save();render()}
+function clearAll(){list={};save();render();toast('Список очищен')}
+function thumb(it){return `<div class="th"><img src="${it.a}" alt="" loading="lazy"><img src="${it.i[0]}" data-alt="${it.i[1]}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="IMGFAIL(this)"></div>`}
+function listText(){
+  const lines=Object.entries(list).map(([k,q])=>{const it=ALL[k];if(!it)return'';
+    return `• ${it.n}${it.v?' ('+it.v+')':''} × ${q} — ${it.p?money(it.p*q):'цена по запросу'}`}).filter(Boolean);
+  let t=`Кофейня Бонжур — мой список:\n\n${lines.join('\n')}\n\nИтого: ${money(total())}`;
+  if(note.trim())t+=`\n\nЗаметка: ${note.trim()}`;
+  return t;
+}
+function render(){
+  const q=count(),t=total(),c=$('nCount');
+  c.textContent=q;c.classList.toggle('show',q>0);
+  $('nList').innerHTML=q?Object.entries(list).map(([k,n])=>{const it=ALL[k];if(!it)return'';
+    return `<div class="ni">${thumb(it)}<div class="ni-i"><div class="ni-n">${it.n}</div><div class="ni-p">${it.p?money(it.p*n):'по запросу'}</div></div>
+    <div class="qty"><button class="q" onclick="setQty('${k}',-1)">−</button><span class="qn">${n}</span><button class="q" onclick="setQty('${k}',1)">+</button></div></div>`}).join('')
+    :'<div class="nempty"><div class="e">📝</div><p>Список пуст</p><p style="font-size:.83rem;margin-top:7px">Отмечайте позиции в меню</p></div>';
+  $('nSum').textContent=money(t);
+  $('nEmpty').style.display=q?'none':'block';
+  $('nFull').style.display=q?'block':'none';
+  if(q){
+    $('oList').innerHTML=Object.entries(list).map(([k,n])=>{const it=ALL[k];if(!it)return'';
+      return `<div class="orow">${thumb(it)}<div class="on2">${it.n}</div><div class="oq">${n} × ${it.p?money(it.p):'—'}</div><div class="os">${it.p?money(it.p*n):'по запросу'}</div></div>`}).join('');
+    $('oSum').textContent=money(t);
+    const txt=encodeURIComponent(listText());
+    $('waSend').href='https://wa.me/?text='+txt;
+    $('tgSend').href='https://t.me/share/url?url=&text='+txt;
+    $('vkSend').href='https://vk.com/share.php?title='+txt;
+  }
+  if(document.activeElement!==$('oNote'))$('oNote').value=note;
+  if(document.activeElement!==$('quickNote'))$('quickNote').value=note;
+}
+$('oNote').addEventListener('input',e=>{note=e.target.value;$('quickNote').value=note;save()});
+$('quickNote').addEventListener('input',e=>{note=e.target.value;$('oNote').value=note;save()});
+$('copyList').onclick=()=>{navigator.clipboard?.writeText(listText()).then(()=>toast('Список скопирован 📋')).catch(()=>toast('Скопируйте вручную из заметки'))};
+function openN(){$('notesPanel').classList.add('on');$('ov').classList.add('on');document.body.classList.add('lock')}
+function closeN(){$('notesPanel').classList.remove('on');$('ov').classList.remove('on');document.body.classList.remove('lock')}
+$('nBtn').onclick=openN;$('nX').onclick=closeN;$('ov').onclick=closeN;
+$('nClear').onclick=clearAll;$('clearAll').onclick=clearAll;
+$('toNotes').onclick=()=>{closeN();go('notes')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeN()});
+render();
+
+/* ===== НАВИГАЦИЯ ===== */
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  $(id).classList.add('on');
+  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.dataset.p===id));
+  $('links').classList.remove('on');$('burger').classList.remove('on');
+  window.scrollTo({top:0,behavior:'smooth'});setTimeout(reveal,60);
+}
+$('burger').onclick=()=>{$('burger').classList.toggle('on');$('links').classList.toggle('on')};
+$('themeBtn').onclick=function(){
+  const ev=document.documentElement.getAttribute('data-theme')==='evening';
+  if(ev){document.documentElement.removeAttribute('data-theme');this.textContent='🌙'}
+  else{document.documentElement.setAttribute('data-theme','evening');this.textContent='☀️'}
+  localStorage.setItem('bonjour_theme',ev?'day':'evening');
+};
+if(localStorage.getItem('bonjour_theme')==='evening'){document.documentElement.setAttribute('data-theme','evening');$('themeBtn').textContent='☀️'}
+addEventListener('scroll',()=>$('hdr').classList.toggle('small',scrollY>40),{passive:true});
+let tT;function toast(m){const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),2200)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.1});
+function reveal(){document.querySelectorAll('.rv:not(.vis)').forEach(e=>io.observe(e))}
+reveal();
+document.querySelectorAll('.qa').forEach(qa=>{
+  const btn=qa.querySelector('button'),ans=qa.querySelector('.ans');
+  btn.onclick=()=>{const open=qa.classList.contains('open');
+    document.querySelectorAll('.qa').forEach(o=>{o.classList.remove('open');o.querySelector('.ans').style.maxHeight='0'});
+    if(!open){qa.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px'}};
+});
+</script>
+</body>
+</html>
